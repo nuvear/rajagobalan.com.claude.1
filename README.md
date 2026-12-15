@@ -18,6 +18,6 @@ following the December 2026 design review. No build step: open `index.html` in a
 ## Before it goes live
 
 - Copy `raj-headshot.png` from the current site into this folder. Until then the page shows an "RR" monogram.
-- Add the LinkedIn profile URL (header/contact and JSON-LD `sameAs`); it is not on the current site.
-- Confirm Innuir dates (the live site says both "Founded March 2026" and "Founder & CEO · Aug 2026").
+- LinkedIn (linkedin.com/in/rajkumar-rajagobalan) is linked; content synced to the LinkedIn profile on 15 Dec 2026.
+- The Japan figure is shown as €20M+ (no "from zero"), per Raj; LinkedIn still says "from zero".
 - The Japanese page (`/ja`) and interior pages still need the same treatment; links point to the live site.
