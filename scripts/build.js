@@ -127,7 +127,6 @@ const certs = [
 const tools = [
   ['Atlas', 'Atlas', 'My enterprise AI transformation framework and the app that runs it: six pillars, five maturity stages, and one place for portfolios, value and governance.', 'tools/atlas.html', 'Meet Atlas'],
   ['Reading', 'Enterprise AI Reference Guide', 'The long-form manual behind Atlas: the reasoning behind every pillar, card and talking point.', 'tools/reference-guide.html', 'Read the guide'],
-  ['Reflection', 'AI Leadership Diary', 'A private place to reflect each week while you work through the 12-week programme.', 'tools/diary.html', 'Open the diary'],
 ];
 const ATLAS_APP = 'https://atlas.rajagobalan.com/';
 
@@ -149,6 +148,24 @@ function bookBand(lang, b = '') {
     <div class="cta"><a class="btn bw" href="${BOOK.url}">${en ? 'Start reading' : '読む（英語）'}</a></div>
   </div>
   ${art}
+</div></section>`;
+}
+
+// AI Leadership Diary showcase (live app at /diary)
+const DIARY = `${LIVE}/diary`;
+const DWEEKS = [['Economic discipline', '経済的規律'], ['Intelligence & autonomy', '知性と自律'], ['Strategic value pools', '戦略的な価値の源泉'], ['Data foundations', 'データ基盤'], ['Architecture as economics', '経済としてのアーキテクチャ'], ['Bounded autonomy', '制約付きの自律'], ['Decision rights', '意思決定の権限'], ['Trust & legitimacy', '信頼と正当性'], ['Earned adoption', '納得による定着'], ['Industry advantage', '業界での優位'], ['Value realization', '価値の実現'], ['Leadership legacy', 'リーダーシップの遺産']];
+function diaryBand(lang, b = '') {
+  const en = lang === 'en';
+  const tiles = DWEEKS.map((w, i) => `<li class="p${Math.floor(i / 4) + 1}"><b>${en ? 'Week' : '第'}${en ? ' ' : ''}${i + 1}${en ? '' : '週'}</b><span>${esc(en ? w[0] : w[1])}</span></li>`).join('');
+  return `<section class="diary" id="diary"${en ? '' : ' lang="ja"'}><div class="wrap diarygrid">
+  <div>
+    <span class="kick">${en ? 'App · AI Leadership Diary' : 'アプリ · AI Leadership Diary'}</span>
+    <h2>${en ? 'Twelve weeks to lead AI, not just approve it' : 'AIを「承認する」だけでなく、「率いる」ための12週間'}</h2>
+    <p class="bsub">${en ? 'A private diary for leaders: one theme a week, a short reading, and space to write down what you decided and why.' : 'リーダーのための個人用ダイアリー。毎週ひとつのテーマ、短い読み物、そして何をなぜ決めたかを書き留める場所。'}</p>
+    <ul class="dfacts">${en ? '<li>Three phases: foundation, enterprise, transformation</li><li>Reflection heatmap and the R.A.I.S.E. manifesto</li><li>Private to you, with export and restore</li>' : '<li>3つのフェーズ：基盤、企業、変革</li><li>振り返りのヒートマップとR.A.I.S.E.マニフェスト</li><li>完全に個人用。エクスポートと復元に対応</li>'}</ul>
+    <div class="cta"><a class="btn bw" href="${DIARY}">${en ? 'Open the diary' : 'ダイアリーを開く（英語）'}</a><a class="btn bo" href="${b}tools/diary.html">${en ? 'How it works' : '詳しく見る'}</a></div>
+  </div>
+  <ol class="dweeks" aria-label="${en ? 'The twelve weekly themes' : '12週のテーマ'}">${tiles}</ol>
 </div></section>`;
 }
 
@@ -204,12 +221,13 @@ function navDropdowns(lang, b, onIns = false, onAtlas = false) {
   const en = lang === 'en';
   const list = ART.arts.filter(a => en || a.ja);
   const art = list.map(a => `<a href="${b}${en ? '' : 'ja/'}insights/${a.slug}.html"><b>${esc(en ? a.title_en.split(':')[0] : a.title_ja.split('：')[0])}</b><small>${esc(en ? a.section_en : a.section_ja)}</small></a>`).join('');
-  const tl = [[`${b}tools/atlas.html`, 'Atlas', en ? 'The framework and the app' : 'フレームワークとアプリ'], [ATLAS_APP, en ? 'Open the Atlas app ↗' : 'Atlasアプリを開く ↗', 'atlas.rajagobalan.com'], [`${b}tools/reference-guide.html`, 'Enterprise AI Reference Guide', en ? 'The long-form manual' : '解説書（英語）'], [`${b}tools/diary.html`, 'AI Leadership Diary', en ? 'Weekly reflection' : '週ごとの振り返り']]
+  const tl = [[`${b}tools/atlas.html`, 'Atlas', en ? 'The framework and the app' : 'フレームワークとアプリ'], [ATLAS_APP, en ? 'Open the Atlas app ↗' : 'Atlasアプリを開く ↗', 'atlas.rajagobalan.com'], [`${b}tools/reference-guide.html`, 'Enterprise AI Reference Guide', en ? 'The long-form manual' : '解説書（英語）']]
     .map(([h, t, d]) => `<a href="${h}"${h === ATLAS_APP ? ' target="_blank" rel="noopener"' : ''}><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join('');
   const insHref = en ? `${b}insights.html` : `${b}ja/index.html#insights`;
   const toolHref = `${b}tools/atlas.html`;
   const bk = `<a href="${BOOK.url}"><b>${BOOK.title}</b><small>${en ? 'Book · new' : '書籍 · 新刊（英語）'}</small></a>`;
-  return `<div class="dd"><a class="ddt" href="${insHref}"${onIns ? ' aria-current="page"' : ''}>${en ? 'Insights' : '知見'}</a><div class="ddm">${bk}${art}<a class="ddall" href="${insHref}">${en ? 'All insights' : '知見の一覧へ'}</a></div></div>
+  const dy = `<a href="${b}tools/diary.html"><b>AI Leadership Diary</b><small>${en ? 'App · 12-week reflection' : 'アプリ · 12週間の振り返り'}</small></a>`;
+  return `<div class="dd"><a class="ddt" href="${insHref}"${onIns ? ' aria-current="page"' : ''}>${en ? 'Insights' : '知見'}</a><div class="ddm">${bk}${dy}${art}<a class="ddall" href="${insHref}">${en ? 'All insights' : '知見の一覧へ'}</a></div></div>
       <div class="dd"><a class="ddt" href="${toolHref}"${onAtlas ? ' aria-current="page"' : ''}>Atlas</a><div class="ddm">${tl}</div></div>`;
 }
 
@@ -407,12 +425,12 @@ const articles = ART.arts;
   const card = a => `<article class="card art-card"><span class="tag">${esc(a.section_en)} · ${a.minEn} min</span><h3>${esc(a.title_en)}</h3><p>${esc(a.summary_en)}</p><a class="more" href="insights/${a.slug}.html">Read the article</a></article>`;
   const cards = tools.map(t => `<article class="card"><span class="tag">${t[0]}</span><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p><a class="more" href="${t[3]}">${t[4]}</a></article>`).join('\n');
   write('insights.html', page(b, 'insights.html', { title: 'Insights and tools · Rajkumar Rajagobalan', desc: 'Articles on running enterprise AI in delivery and operations, plus a framework, a reference guide, a command center app and a leadership diary.', canon: '/insights' },
-    phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Insights and tools I share', { sub: 'Lessons from real enterprise AI programmes, written up so other teams can use them: a book on using AI well, articles in English and Japanese, and Atlas.', fig: [String(articles.length + 1), 'a book and articles, plus Atlas and its companions'] }) +
-    '\n' + bookBand('en', '') +
+    phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Insights and tools I share', { sub: 'Lessons from real enterprise AI programmes, written up so other teams can use them: a book on using AI well, articles in English and Japanese, and Atlas.', fig: [String(articles.length + 2), 'a book, a diary app and articles, plus Atlas'] }) +
+    '\n' + bookBand('en', '') + '\n' + diaryBand('en', '') +
     `\n<section><div class="wrap sdoc"><div class="smain">
 <div class="head"><h2 id="articles">Articles</h2><p>Practical answers to problems I see teams hit when AI meets SAP delivery and operations.</p></div>
 ${grid}\n${articles.map(card).join('\n')}\n</div>
-<div class="head" style="margin-top:64px"><h2 id="tools">Atlas and tools</h2><p>My framework and app for enterprise AI transformation, with the reading and reflection that go with them.</p></div>
+<div class="head" style="margin-top:64px"><h2 id="tools">Atlas</h2><p>My framework and app for enterprise AI transformation, with the long-form guide behind it.</p></div>
 ${grid}\n${cards}\n</div>
 </div>
 ${ART.rail('en', b, '')}
@@ -428,6 +446,7 @@ ${ART.rail('en', b, '')}
     let s = fs.readFileSync(fp, 'utf8');
     s = s.replace(/<!-- articles:start -->[\s\S]*?<!-- articles:end -->/, `<!-- articles:start -->\n${homeList(lang, b)}\n    <!-- articles:end -->`);
     s = s.replace(/<!-- tools:start -->[\s\S]*?<!-- tools:end -->/, `<!-- tools:start -->\n${homeTools(lang, b)}\n    <!-- tools:end -->`);
+    s = s.replace(/<!-- diary:start -->[\s\S]*?<!-- diary:end -->/, `<!-- diary:start -->\n${diaryBand(lang, b)}\n<!-- diary:end -->`);
     s = s.replace(/<!-- book:start -->[\s\S]*?<!-- book:end -->/, `<!-- book:start -->\n${bookBand(lang, b)}\n<!-- book:end -->`);
     s = s.replace(/<!-- navdd:start -->[\s\S]*?<!-- navdd:end -->/, `<!-- navdd:start -->${navDropdowns(lang, b)}<!-- navdd:end -->`);
     fs.writeFileSync(fp, s);
