@@ -323,3 +323,7 @@ a.card{text-decoration:none;color:inherit}a.card:hover{border-color:var(--red)}
 .levels em{grid-column:2/4;color:var(--mute);font-style:normal;font-size:14.5px}
 .levels li.off{background:none;border:1px dashed var(--line)}
 .card.off{border-style:dashed;background:transparent}.card.off .tag{color:var(--mute)}
+.s-design{--c:color-mix(in srgb,var(--red) 30%,var(--bg))}.s-prototype{--c:color-mix(in srgb,var(--red) 60%,var(--bg))}
+.st.s-design{background:color-mix(in srgb,var(--red) 14%,var(--bg));color:var(--red)}
+.st.s-prototype{background:color-mix(in srgb,var(--red) 60%,var(--bg));color:#fff}
+@media(min-width:821px){.pipe.p4{grid-template-columns:repeat(4,minmax(0,1fr))}}

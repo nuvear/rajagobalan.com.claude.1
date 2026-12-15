@@ -3,39 +3,49 @@
   "asOf": "2026-12-15",
   "agents": [
     {
-      "name": "Agent A1",
-      "objective": "",
+      "name": "Fiori app development agent",
+      "objective": "A multi-agent system that takes an SAP Fiori application from requirements through design, code and automated tests, with human approval gates and end-to-end traceability.",
       "client": "SAP partner A, Japan",
       "role": "build",
-      "status": "in-build"
+      "approved": true,
+      "status": "prototype",
+      "stageNote": "Working prototype"
     },
     {
-      "name": "Agent A2",
-      "objective": "",
+      "name": "Secure back-office assistant",
+      "objective": "A multi-agent assistant for internal policy questions, attendance checks and document verification, which masks personal data before anything reaches a cloud model.",
       "client": "SAP partner A, Japan",
       "role": "build",
-      "status": "in-build"
+      "approved": true,
+      "status": "prototype",
+      "stageNote": "Working demo"
     },
     {
-      "name": "Agent A3",
-      "objective": "",
+      "name": "SAP learning knowledge agent",
+      "objective": "An agent that turns official SAP learning content into organised study notes in a searchable knowledge base, to speed up certification and on-the-job learning.",
       "client": "SAP partner A, Japan",
       "role": "build",
-      "status": "in-build"
+      "approved": true,
+      "status": "design",
+      "stageNote": "In design"
     },
     {
-      "name": "Agent A4",
-      "objective": "",
+      "name": "ABAP development workbench",
+      "objective": "One agent per phase turns a change request into requirements, a detailed design, ABAP code, a screen preview and a unit-test specification.",
       "client": "SAP partner A, Japan",
       "role": "build",
-      "status": "in-build"
+      "approved": true,
+      "status": "prototype",
+      "stageNote": "Working prototype"
     },
     {
-      "name": "Agent A5",
-      "objective": "",
+      "name": "Enterprise operations agent",
+      "objective": "An AI layer across production, sales and inventory, starting with monitoring and alerts.",
       "client": "SAP partner A, Japan",
       "role": "build",
-      "status": "in-build"
+      "approved": true,
+      "status": "design",
+      "stageNote": "Concept"
     },
     {
       "name": "Agent B1",
@@ -56,12 +66,19 @@
     {
       "org": "SAP partner A, Japan",
       "programme": "Building AI fluency",
-      "from": "2026-07",
+      "from": "2026-08",
       "to": "2026-11",
       "hours": 26,
       "people": 40,
-      "audience": "engineers",
-      "level": "enterprise"
+      "audience": "professionals",
+      "level": "enterprise",
+      "topics": "From prompt and context design to building agents with RAG, MCP, LangGraph and LangSmith.",
+      "split": {
+        "SAP delivery": 20,
+        "Business solutions": 15,
+        "Sales": 2,
+        "Other (not recorded)": 3
+      }
     }
   ],
   "levels": [

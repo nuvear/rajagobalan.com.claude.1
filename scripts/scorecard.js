@@ -2,15 +2,17 @@
 // All numbers come from data/scorecard.json. Update that file, then run: node scripts/build.js
 //
 // agents[]:   name, objective, client, role ("build" = I lead the build, "advisory" = client builds, I advise),
-//             status ("in-build" = approved by management and being built, "built", "production")
-// training[]: org, programme, from (YYYY-MM), to (YYYY-MM), hours, people, audience
+//             status ("design", "prototype", "built", "production"), stageNote (shown in the register), approved
+// training[]: org, programme, level, from (YYYY-MM), to (YYYY-MM), hours, people, audience, topics,
+//             split ({"Engineering": n, "Sales": n, "Business": n} or null while unknown)
 const fs = require('fs');
 const path = require('path');
 
 module.exports = function ({ ROOT, page, phead, esc, write }) {
   const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/scorecard.json'), 'utf8'));
   const STAGES = [
-    ['in-build', 'Approved, in build', '承認済み・構築中', 'Approved by client management and being built.'],
+    ['design', 'Concept or design', '構想・設計', 'Approved and being designed.'],
+    ['prototype', 'Working prototype', 'プロトタイプ', 'Running end to end and shown to the business.'],
     ['built', 'Built', '構築済み', 'Built and working on real data.'],
     ['production', 'In production', '本番稼働', 'Part of everyday work, with owners and guardrails.'],
   ];
@@ -54,7 +56,7 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
       </a>
       <a class="score" href="${pre}ai-fluency.html">
         <span class="tag">${ja ? 'AIフルーエンシー研修' : 'AI fluency skill-up'}</span>
-        <div class="big"><div><b>${people}</b><span>${ja ? '名のエンジニアを育成' : 'engineers trained'}</span></div><div><b>${hours}</b><span>${ja ? '時間の研修' : 'hours of training'}</span></div></div>
+        <div class="big"><div><b>${people}</b><span>${ja ? '名が受講' : esc(D.training[0].audience) + ' trained'}</span></div><div><b>${hours}</b><span>${ja ? '時間の研修' : 'hours of training'}</span></div></div>
         ${levelRows(ja)}
         <span class="more">${ja ? '研修の詳細（英語）' : 'See the programme'}</span>
       </a>
@@ -64,24 +66,24 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
   }
 
   // ---------- agents page ----------
-  const statusChip = st => `<span class="st s-${st}">${STAGES.find(s => s[0] === st)[1]}</span>`;
+  const statusChip = (st, note) => `<span class="st s-${st}">${esc(note || STAGES.find(s => s[0] === st)[1])}</span>`;
   const roleText = r => r === 'build' ? 'I lead the build' : 'Built by the client, I advise';
-  const order = { production: 0, built: 1, 'in-build': 2 };
+  const order = { production: 0, built: 1, prototype: 2, design: 3 };
   const agents = [...D.agents].sort((a, b) => (a.role === b.role ? 0 : a.role === 'build' ? -1 : 1) || order[a.status] - order[b.status]);
   write('agents.html', page('', null, { title: 'Enterprise AI agents · Rajkumar Rajagobalan', desc: `${total} enterprise AI agents: ${role('build')} in build under my lead and ${role('advisory')} built by clients with my advice.`, canon: '/agents' },
     phead('', [['index.html', 'Home'], [null, 'Enterprise AI agents']], 'Enterprise AI agents', { sub: 'Agents I build with SAP partners in Japan, and agents I advise on, from management approval to production.', meta: [`As of ${day(D.asOf)}`, 'SAP partners in Japan'], fig: [String(total), `enterprise agents: ${role('build')} I lead, ${role('advisory')} I advise on`] }) + `
 <section>
   <div class="wrap">
     ${sampleNote(false)}
-    <div class="head"><h2>From approval to production</h2><p>An agent enters the count once client management approves it.</p></div>
-    <ol class="pipe">${STAGES.map(s => `<li class="s-${s[0]}"><b>${n(s[0])}</b><strong>${s[1]}</strong><span>${s[3]}</span></li>`).join('')}</ol>
+    <div class="head"><h2>From approval to production</h2><p>An agent enters the count once client management approves it. The ${role('build')} I lead were approved by management at an SAP partner in Japan.</p></div>
+    <ol class="pipe p4">${STAGES.map(s => `<li class="s-${s[0]}"><b>${n(s[0])}</b><strong>${s[1]}</strong><span>${s[3]}</span></li>`).join('')}</ol>
   </div>
 </section>
 <section class="alt">
   <div class="wrap">
     <div class="head"><h2>Agent register</h2><p>Client names are kept private. ${clients.map(c => `${esc(c)}: ${D.agents.filter(a => a.client === c).length} agents`).join(' · ')}</p></div>
     <div class="scroll"><table class="tbl"><thead><tr><th>Agent</th><th>Objective</th><th>Client</th><th>My role</th><th>Status</th></tr></thead><tbody>
-    ${agents.map(a => `<tr><td><b>${esc(a.name)}</b></td><td>${a.objective ? esc(a.objective) : '<span class="tbd">Objective to be added</span>'}</td><td>${esc(a.client)}</td><td>${roleText(a.role)}</td><td>${statusChip(a.status)}</td></tr>`).join('\n    ')}
+    ${agents.map(a => `<tr><td><b>${esc(a.name)}</b></td><td>${a.objective ? esc(a.objective) : '<span class="tbd">Objective to be added</span>'}</td><td>${esc(a.client)}</td><td>${roleText(a.role)}</td><td>${statusChip(a.status, a.stageNote)}</td></tr>`).join('\n    ')}
     </tbody></table></div>
   </div>
 </section>
@@ -108,6 +110,9 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
     <div class="head"><h2>Training so far</h2><p>Hours are hours of training delivered. People are unique participants.</p></div>
     <div class="kpis" style="margin-top:0"><div><b>${people}</b><span>${esc(Aud)} trained</span></div><div><b>${hours}</b><span>Hours of training</span></div><div><b>${months.length}</b><span>Months, ${esc(span(t0))}</span></div></div>
     <div class="pane" style="margin-top:20px">${runBar(false)}</div>
+    ${t0.topics ? `<p class="intro" style="margin-top:24px;font-size:18px">${esc(t0.topics)}</p>` : ''}
+    <h3 style="margin:28px 0 12px">Who took part</h3>
+    ${t0.split ? `<ul class="hbars">${Object.entries(t0.split).map(([k, v]) => `<li><span>${esc(k)}</span><i style="width:${Math.round(v / t0.people * 100)}%"></i><b>${v}</b></li>`).join('')}</ul>` : `<p class="tbd">Split by engineering, sales and business teams to be added.</p>`}
   </div>
 </section>
 <section>
