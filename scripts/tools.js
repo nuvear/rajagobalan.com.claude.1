@@ -1,4 +1,4 @@
-// Tool pages: Framework, Reference Guide, Command Center, AI Leadership Diary.
+// Tool pages: Framework, Reference Guide, Atlas (formerly Command Center), AI Leadership Diary.
 // Content taken from the live pages on www.rajagobalan.com (15 Dec 2026).
 module.exports = function ({ page, phead, esc, write, LIVE, bullets }) {
   const b = '../';
@@ -155,7 +155,7 @@ module.exports = function ({ page, phead, esc, write, LIVE, bullets }) {
   </div>
 </section>`));
 
-  // ---------- Command Center ----------
+  // ---------- Atlas (formerly AI Transformation Command Center) ----------
   const ATLAS = 'https://atlas.rajagobalan.com/';
   // modules as shown in the live Atlas app (checked 15 Dec 2026)
   const caps = [['Executive dashboard', 'Portfolio health score, active initiatives, value realisation and the governance inbox in one view.'], ['Transformation Office', 'Portfolios and a project register, with Scale, Soft Halt and Stop decisions for each initiative.'], ['Benefits register', 'Baseline and target values per project, for board-defensible value realisation.'], ['Governance inbox', 'Risks, decisions and review-before-accept proposals waiting for a ruling.'], ['Six Pillars readiness', 'The 37 foundation capabilities of the framework, tracked across its six pillars.'], ['Maturity model and playbook', 'Where the organisation sits on the five-stage maturity path, with playbook framing for the next step.'], ['AI Coach and knowledge base', 'An AI coach to ask about the transformation, backed by a knowledge base and the reference material.'], ['12-week program and CEO scenarios', 'The weekly leadership programme, plus a briefing library of 14 board scenarios and 26 talking points.']];
@@ -167,8 +167,8 @@ module.exports = function ({ page, phead, esc, write, LIVE, bullets }) {
     Retail: [['AI Dynamic Pricing Optimization', 'High', 'Medium', 290], ['Automated Inventory Replenishment Engineering', 'High', 'High', 250], ['Hyper-Personalized Promotion Engine', 'Medium', 'High', 210]],
   };
   const money = n => '$' + n.toLocaleString('en-US');
-  write('tools/command-center.html', page(b, 'insights.html', { title: 'AI Transformation Command Center · Rajkumar Rajagobalan', desc: 'An operational dashboard to simulate, track and monitor enterprise AI initiatives, maturity, ROI and governance.', canon: '/apps/ai-transformation-command-center' },
-    phead(b, crumbs('Command Center'), 'AI Transformation Command Center', { sub: 'Now live as Atlas, the enterprise AI transformation operating system: one place for vision, portfolios, projects, the six pillars, evidence and value realisation.', meta: ['Application', 'Live at atlas.rajagobalan.com'], fig: ['8', 'modules in the live app'] }) + `
+  write('tools/atlas.html', page(b, 'insights.html', { title: 'Atlas · Enterprise AI Transformation Operating System · Rajkumar Rajagobalan', desc: 'Atlas is the enterprise AI transformation operating system: vision, portfolios, projects, the six pillars, evidence and value realisation in one place.', canon: '/apps/atlas' },
+    phead(b, crumbs('Atlas'), 'Atlas', { sub: 'The enterprise AI transformation operating system: one place for vision, portfolios, projects, the six pillars, evidence and value realisation. Formerly the AI Transformation Command Center.', meta: ['Application', 'Live at atlas.rajagobalan.com'], fig: ['8', 'modules in the live app'] }) + `
 <section class="launch">
   <div class="wrap"><div class="launchbar"><div><b>Atlas is live</b><span>The full app at atlas.rajagobalan.com opens in a new tab.</span></div><a class="btn p" href="${ATLAS}" target="_blank" rel="noopener">Open Atlas</a></div></div>
 </section>
