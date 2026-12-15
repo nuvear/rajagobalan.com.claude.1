@@ -60,7 +60,25 @@
       "to": "2026-11",
       "hours": 26,
       "people": 40,
-      "audience": "engineers"
+      "audience": "engineers",
+      "level": "enterprise"
+    }
+  ],
+  "levels": [
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "desc": "Programmes for a client's consulting and engineering teams, on their own client work."
+    },
+    {
+      "id": "community",
+      "name": "Community",
+      "desc": "Open sessions for practitioner communities and networks."
+    },
+    {
+      "id": "individual",
+      "name": "Individual",
+      "desc": "One-to-one coaching for leaders and practitioners."
     }
   ]
 }

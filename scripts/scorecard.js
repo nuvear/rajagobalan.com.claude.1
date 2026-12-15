@@ -20,6 +20,10 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
   const people = D.training.reduce((s, t) => s + t.people, 0);
   const hours = D.training.reduce((s, t) => s + t.hours, 0);
   const clients = [...new Set(D.agents.map(a => a.client))];
+  const LV = D.levels || [];
+  const LVJ = { enterprise: '企業向け', community: 'コミュニティ', individual: '個人向け' };
+  const lvl = id => { const ts = D.training.filter(t => t.level === id); return { people: ts.reduce((s, t) => s + t.people, 0), hours: ts.reduce((s, t) => s + t.hours, 0), n: ts.length }; };
+  const levelRows = ja => `<ul class="levels">${LV.map(l => { const v = lvl(l.id); return `<li${v.n ? '' : ' class="off"'}><span>${ja ? LVJ[l.id] || l.name : esc(l.name)}</span>${v.n ? `<b>${v.people}</b><small>${ja ? `名 · ${v.hours}時間` : `people · ${v.hours} hours`}</small>` : `<em>${ja ? '未開始' : 'Not started yet'}</em>`}</li>`; }).join('')}</ul>`;
   const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const mon = (iso, ja) => { const [y, m] = iso.split('-').map(Number); return ja ? `${y}年${m}月` : `${M[m - 1]} ${y}`; };
   const span = t => { const a = t.from.split('-').map(Number), b = t.to.split('-').map(Number); return a[0] === b[0] ? `${M[a[1] - 1]} – ${M[b[1] - 1]} ${b[0]}` : `${mon(t.from)} – ${mon(t.to)}`; };
@@ -51,7 +55,7 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
       <a class="score" href="${pre}ai-fluency.html">
         <span class="tag">${ja ? 'AIフルーエンシー研修' : 'AI fluency skill-up'}</span>
         <div class="big"><div><b>${people}</b><span>${ja ? '名のエンジニアを育成' : 'engineers trained'}</span></div><div><b>${hours}</b><span>${ja ? '時間の研修' : 'hours of training'}</span></div></div>
-        ${runBar(ja)}
+        ${levelRows(ja)}
         <span class="more">${ja ? '研修の詳細（英語）' : 'See the programme'}</span>
       </a>
     </div>
@@ -106,6 +110,12 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
     <div class="pane" style="margin-top:20px">${runBar(false)}</div>
   </div>
 </section>
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Three levels of training</h2><p>Training is tracked separately for enterprises, communities and individuals.</p></div>
+    <div class="grid3">${LV.map(l => { const v = lvl(l.id); return `<article class="card${v.n ? '' : ' off'}"><span class="tag">${v.n ? 'Active' : 'Not started yet'}</span><h3>${esc(l.name)}</h3><p>${esc(l.desc)}</p>${v.n ? `<div class="kpis" style="margin-top:4px"><div><b>${v.people}</b><span>People</span></div><div><b>${v.hours}</b><span>Hours</span></div></div>` : ''}</article>`; }).join('')}</div>
+  </div>
+</section>
 <section class="alt">
   <div class="wrap">
     <div class="head"><h2>From first use to AI-assisted delivery</h2><p>The programme is built around the team's own client work, not generic exercises.</p></div>
@@ -119,8 +129,8 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
 <section>
   <div class="wrap" style="max-width:980px">
     <div class="head"><h2>Engagements</h2><p>Client names are kept private.</p></div>
-    <div class="scroll"><table class="tbl"><thead><tr><th>Organisation</th><th>Programme</th><th>Period</th><th class="n">Hours</th><th class="n">People</th></tr></thead><tbody>
-    ${D.training.map(t => `<tr><td>${esc(t.org)}</td><td>${esc(t.programme)}</td><td>${esc(span(t))}</td><td class="n">${t.hours}</td><td class="n">${t.people}</td></tr>`).join('\n    ')}
+    <div class="scroll"><table class="tbl"><thead><tr><th>Level</th><th>Organisation</th><th>Programme</th><th>Period</th><th class="n">Hours</th><th class="n">People</th></tr></thead><tbody>
+    ${D.training.map(t => `<tr><td>${esc((LV.find(l => l.id === t.level) || {}).name || '')}</td><td>${esc(t.org)}</td><td>${esc(t.programme)}</td><td>${esc(span(t))}</td><td class="n">${t.hours}</td><td class="n">${t.people}</td></tr>`).join('\n    ')}
     </tbody></table></div>
   </div>
 </section>`));
