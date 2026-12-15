@@ -89,7 +89,7 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
 </section>
 <section>
   <div class="wrap">
-    <div class="head"><h2>How I take an agent to production</h2><p>The same path as the <a href="tools/framework.html" style="color:var(--red)">Enterprise AI Transformation Framework</a>.</p></div>
+    <div class="head"><h2>How I take an agent to production</h2><p>The same path as the <a href="tools/framework.html" style="color:var(--red)">Atlas Framework</a>.</p></div>
     <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
       <article class="card"><span class="tag">1 · Value</span><h3>Pick work that moves P&amp;L</h3><p>Start from a delivery step with a measurable cost or cycle time, and get management approval on the value case.</p></article>
       <article class="card"><span class="tag">2 · Build</span><h3>Build with the team</h3><p>Prototype on SAP BTP and Claude with the consultants who will use it, on their real data.</p></article>

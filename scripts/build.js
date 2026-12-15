@@ -125,9 +125,9 @@ const certs = [
 ];
 
 const tools = [
-  ['Framework', 'Enterprise AI Transformation Framework', 'An interactive model to assess maturity, align priorities and move transformation into execution.', 'tools/framework.html', 'Open the framework'],
+  ['Atlas · Framework', 'Atlas Framework', 'The enterprise AI transformation method: six pillars, 37 checkpoints and a maturity path from pilots to an AI-native operating model.', 'tools/framework.html', 'Open the framework'],
+  ['Atlas · App', 'Atlas', 'The operating system that runs the framework: portfolios, six-pillar readiness, value realisation and governance in one place.', 'tools/atlas.html', 'Meet Atlas'],
   ['Guide', 'Enterprise AI Reference Guide', 'Architecture, deployment and governance guidance for running AI solutions at scale.', 'tools/reference-guide.html', 'Read the guide'],
-  ['App', 'Atlas', 'The enterprise AI transformation operating system: portfolios, six-pillar readiness, value realisation and governance in one place.', 'tools/atlas.html', 'Meet Atlas'],
   ['Reflection', 'AI Leadership Diary', 'A twelve-week space to reflect on AI, decisions and leadership, from economic discipline to leadership legacy.', 'tools/diary.html', 'Open the diary'],
 ];
 
