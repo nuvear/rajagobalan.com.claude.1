@@ -113,9 +113,8 @@ const education = [
 ];
 
 const certs = [
-  ['Stanford Executive Program – Flex', 'Stanford Graduate School of Business', 'Feb 2026', 'Executive leadership'],
+  ['Implementing Agentic AI: Building Your Organizational Playbook Program', 'MIT Sloan School of Management and MIT Schwarzman College of Computing', 'Aug 2026', 'Agentic AI'],
   ['AWS Partner: Generative AI Essentials', 'Amazon Web Services', 'Sep 2024', 'Generative AI'],
-  ['EGN Singapore Member', 'EGN Group', 'Jul 2024', 'Executive network'],
   ['Chief Operating Officer Program', 'MIT Professional Education', 'Oct 2023', 'Operations leadership'],
   ['No Code AI and Machine Learning: Building Data Science Solutions', 'MIT Professional Education', 'Oct 2023', 'Applied AI'],
   ['Designing and Building AI Products and Services', 'MIT Professional Education', 'Sep 2023', 'Applied AI'],
@@ -412,7 +411,7 @@ ${prevNext(b, 'education', education, i, 'education')}
   const b = '';
   const items = certs.map(c => `<li><div><b>${esc(c[0])}</b><span>${esc(c[1])} · ${esc(c[3])}</span></div><time>${esc(c[2])}</time></li>`).join('\n  ');
   write('credentials.html', page(b, 'credentials.html', { title: 'Credentials · Rajkumar Rajagobalan', desc: 'Certifications in executive leadership, generative AI, applied AI, IoT, blockchain and data science.', canon: '/credentials' },
-    phead(b, [['index.html', 'Home'], [null, 'Credentials']], 'Credentials and certifications', { sub: 'Executive leadership, generative AI, applied AI, IoT, blockchain and data science. Newest first.', fig: [String(certs.length), 'certifications, from Stanford GSB, MIT and AWS'] }) +
+    phead(b, [['index.html', 'Home'], [null, 'Credentials']], 'Credentials and certifications', { sub: 'Agentic AI, generative AI, applied AI, operations leadership, IoT, blockchain and data science. Newest first.', fig: [String(certs.length), 'certifications, from MIT, AWS and others'] }) +
     `\n<section><div class="wrap" style="max-width:900px"><ul class="list">\n  ${items}\n</ul></div></section>`));
 }
 
