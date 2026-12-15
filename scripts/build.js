@@ -345,7 +345,10 @@ ${prevNext(b, 'experience', experience, i, 'experience')}
 </a>`).join('\n');
   write('ventures/index.html', page(b, 'ventures/index.html', { title: 'Ventures · Rajkumar Rajagobalan', desc: 'Innuir, Nuvear and Aagnaa: ventures in health AI and IoT retail founded by Rajkumar Rajagobalan.', canon: '/ventures' },
     phead(b, [['index.html', 'Home'], [null, 'Ventures']], 'Ventures I have founded', { sub: 'Two current ventures in health AI, and an earlier one in IoT and augmented-reality retail.', fig: ['3', 'ventures founded in Singapore since 2013'] }) +
-    `\n<section><div class="wrap"><div class="grid3">\n${cards}\n</div></div></section>`));
+    `\n<section><div class="wrap"><div class="grid3">\n${cards}\n</div></div></section>` +
+    `\n<section class="alt" id="labs"><div class="wrap"><div class="head"><h2>Labs</h2><p>Smaller apps I build and test in the open, before they become anything bigger.</p></div><div class="grid3">
+<article class="card"><span class="tag">MVP · private pilot</span><h3>Healthy</h3><p>A daily tracker for mindful lifestyle change: your own dashboard of medicines, targets and daily habits. Private by default, by invitation during the pilot, and tracking only, not medical advice.</p><a class="more" href="${LIVE}/healthy" target="_blank" rel="noopener">Open Healthy</a></article>
+</div></div></section>`));
   ventures.forEach((v, i) => {
     write(`ventures/${v.slug}.html`, page(b, 'ventures/index.html', { title: `${v.name} · Rajkumar Rajagobalan`, desc: v.intro, canon: `/ventures/${v.slug}` },
       phead(b, [['index.html', 'Home'], ['ventures/index.html', 'Ventures'], [null, v.name]], v.name, { sub: v.tagline, meta: [v.role, v.period, v.place], fig: v.fig }) +

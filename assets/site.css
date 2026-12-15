@@ -423,3 +423,8 @@ header .brand{flex-shrink:0}
 .theme[data-mode=dark] .i-sun{display:block}
 .theme[data-mode=dark] .i-moon{display:none}
 @media(max-width:1180px){.theme{margin-left:8px}}
+.labrow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:10px 32px;align-items:center}
+.labrow h3{margin-top:6px}
+.labrow p{margin:0}
+@media(max-width:820px){.labrow{grid-template-columns:minmax(0,1fr)}}
+.labrow .more{margin:0;align-self:center;white-space:nowrap}.labrow .tag{display:block}
