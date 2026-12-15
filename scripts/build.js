@@ -125,38 +125,30 @@ const certs = [
 ];
 
 const tools = [
-  ['Atlas · Framework', 'Atlas Framework', 'The enterprise AI transformation method: six pillars, 37 checkpoints and a maturity path from pilots to an AI-native operating model.', 'tools/framework.html', 'Open the framework'],
-  ['Atlas · App', 'Atlas', 'The operating system that runs the framework: portfolios, six-pillar readiness, value realisation and governance in one place.', 'tools/atlas.html', 'Meet Atlas'],
-  ['Guide', 'Enterprise AI Reference Guide', 'Architecture, deployment and governance guidance for running AI solutions at scale.', 'tools/reference-guide.html', 'Read the guide'],
-  ['Reflection', 'AI Leadership Diary', 'A twelve-week space to reflect on AI, decisions and leadership, from economic discipline to leadership legacy.', 'tools/diary.html', 'Open the diary'],
+  ['Atlas', 'Atlas', 'My enterprise AI transformation framework and the app that runs it: six pillars, five maturity stages, and one place for portfolios, value and governance.', 'tools/atlas.html', 'Meet Atlas'],
+  ['Reading', 'Enterprise AI Reference Guide', 'The long-form manual behind Atlas: the reasoning behind every pillar, card and talking point.', 'tools/reference-guide.html', 'Read the guide'],
+  ['Reflection', 'AI Leadership Diary', 'A private place to reflect each week while you work through the 12-week programme.', 'tools/diary.html', 'Open the diary'],
 ];
+const ATLAS_APP = 'https://atlas.rajagobalan.com/';
 
 // Book (live on the main site, its own design)
 const BOOK = { url: `${LIVE}/using-ai-well/`, title: 'Using AI Well', sub: 'How AI assistants work, what they can do, and how to check their work',
   edition: 'First edition · 15 December 2026', parts: 6, chapters: 18, appendices: 8 };
-function bookBand(lang) {
+function bookBand(lang, b = '') {
   const en = lang === 'en';
-  const cover = `<a class="cover" href="${BOOK.url}" aria-hidden="true" tabindex="-1"><i></i><b>Using AI Well</b><small>Rajkumar Rajagobalan</small></a>`;
-  return en ? `<section class="book" id="book"><div class="wrap bookgrid">
-  ${cover}
+  const art = `<a class="bookart" href="${BOOK.url}" tabindex="-1" aria-hidden="true"><img src="${b}assets/book-art.jpg" alt="" width="1100" height="866" loading="lazy"></a>`;
+  return `<section class="book" id="book"${en ? '' : ' lang="ja"'}><div class="wrap bookgrid">
   <div>
-    <span class="tag">New book · ${BOOK.edition.replace('First edition · ', 'first edition, ')}</span>
-    <h2>${BOOK.title}</h2>
-    <p class="bsub">${BOOK.sub}.</p>
-    <p>For people who use AI assistants at work and at home and want to use them well: roughly how they work, what they can and can't do, and how to check what they give back. No programming needed.</p>
-    <ul class="bfacts"><li><b>${BOOK.parts}</b> parts</li><li><b>${BOOK.chapters}</b> chapters</li><li><b>${BOOK.appendices}</b> appendices</li><li>Reading paths for beginners, working professionals and business leaders</li></ul>
-    <div class="cta"><a class="btn p" href="${BOOK.url}">Start reading</a></div>
-  </div>
-</div></section>` : `<section class="book" id="book" lang="ja"><div class="wrap bookgrid">
-  ${cover}
-  <div>
-    <span class="tag">新刊 · 2026年12月15日 初版（英語）</span>
+    <span class="kick">${en ? 'New book' : '新刊（英語）'}</span>
     <h2 lang="en">${BOOK.title}</h2>
-    <p class="bsub">AIアシスタントの仕組み、できること、そして出力の確かめ方。</p>
-    <p>仕事でも家庭でもAIアシスタントを使い、上手に活用したい方のための本です。仕組みの概要、できることとできないこと、返ってきた内容の確かめ方を解説します。プログラミングの知識は不要です。</p>
-    <ul class="bfacts"><li><b>${BOOK.parts}</b>部</li><li><b>${BOOK.chapters}</b>章</li><li>付録<b>${BOOK.appendices}</b></li><li>初心者・実務担当者・経営層向けの読み方ガイド付き</li></ul>
-    <div class="cta"><a class="btn p" href="${BOOK.url}">読む（英語）</a></div>
+    <p class="bsub">${en ? BOOK.sub + '.' : 'AIアシスタントの仕組み、できること、そして出力の確かめ方。'}</p>
+    <p class="by"><span></span>Rajkumar Rajagobalan</p>
+    <p class="ed">${en ? BOOK.edition : '2026年12月15日 初版'}</p>
+    <p class="blurb">${en ? "For people who use AI assistants at work and at home and want to use them well. No programming needed." : '仕事でも家庭でもAIアシスタントを上手に使いたい方のための本です。プログラミングの知識は不要です。'}</p>
+    <ul class="bfacts">${en ? `<li><b>${BOOK.parts}</b> parts</li><li><b>${BOOK.chapters}</b> chapters</li><li><b>${BOOK.appendices}</b> appendices</li>` : `<li><b>${BOOK.parts}</b>部</li><li><b>${BOOK.chapters}</b>章</li><li>付録<b>${BOOK.appendices}</b></li>`}</ul>
+    <div class="cta"><a class="btn bw" href="${BOOK.url}">${en ? 'Start reading' : '読む（英語）'}</a></div>
   </div>
+  ${art}
 </div></section>`;
 }
 
@@ -197,7 +189,7 @@ function header(b, current) {
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
 ${links}
-      ${navDropdowns('en', b, onIns)}
+      ${navDropdowns('en', b, onIns, current === 'tools')}
       <a class="lang" href="${b}ja/index.html" hreflang="ja" lang="ja">日本語</a>
       <a class="btn p" href="#contact">Start a conversation</a>
     </nav>
@@ -206,16 +198,17 @@ ${links}
 }
 
 // Insights and Tools dropdowns, shared by generated pages and both home pages
-function navDropdowns(lang, b, onIns = false) {
+function navDropdowns(lang, b, onIns = false, onAtlas = false) {
   const en = lang === 'en';
   const list = ART.arts.filter(a => en || a.ja);
   const art = list.map(a => `<a href="${b}${en ? '' : 'ja/'}insights/${a.slug}.html"><b>${esc(en ? a.title_en.split(':')[0] : a.title_ja.split('：')[0])}</b><small>${esc(en ? a.section_en : a.section_ja)}</small></a>`).join('');
-  const tl = tools.map(t => `<a href="${b}${t[3]}"><b>${esc(t[1])}</b><small>${esc(t[0])}</small></a>`).join('');
+  const tl = [[`${b}tools/atlas.html`, 'Atlas', en ? 'The framework and the app' : 'フレームワークとアプリ'], [ATLAS_APP, en ? 'Open the Atlas app ↗' : 'Atlasアプリを開く ↗', 'atlas.rajagobalan.com'], [`${b}tools/reference-guide.html`, 'Enterprise AI Reference Guide', en ? 'The long-form manual' : '解説書（英語）'], [`${b}tools/diary.html`, 'AI Leadership Diary', en ? 'Weekly reflection' : '週ごとの振り返り']]
+    .map(([h, t, d]) => `<a href="${h}"${h === ATLAS_APP ? ' target="_blank" rel="noopener"' : ''}><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join('');
   const insHref = en ? `${b}insights.html` : `${b}ja/index.html#insights`;
-  const toolHref = en ? `${b}insights.html#tools` : `${b}ja/index.html#insights`;
+  const toolHref = `${b}tools/atlas.html`;
   const bk = `<a href="${BOOK.url}"><b>${BOOK.title}</b><small>${en ? 'Book · new' : '書籍 · 新刊（英語）'}</small></a>`;
   return `<div class="dd"><a class="ddt" href="${insHref}"${onIns ? ' aria-current="page"' : ''}>${en ? 'Insights' : '知見'}</a><div class="ddm">${bk}${art}<a class="ddall" href="${insHref}">${en ? 'All insights' : '知見の一覧へ'}</a></div></div>
-      <div class="dd"><a class="ddt" href="${toolHref}">${en ? 'Tools' : 'ツール'}</a><div class="ddm">${tl}</div></div>`;
+      <div class="dd"><a class="ddt" href="${toolHref}"${onAtlas ? ' aria-current="page"' : ''}>Atlas</a><div class="ddm">${tl}</div></div>`;
 }
 
 function footer(b, extra = '') {
@@ -404,23 +397,28 @@ const articles = ART.arts;
   const card = a => `<article class="card art-card"><span class="tag">${esc(a.section_en)} · ${a.minEn} min</span><h3>${esc(a.title_en)}</h3><p>${esc(a.summary_en)}</p><a class="more" href="insights/${a.slug}.html">Read the article</a></article>`;
   const cards = tools.map(t => `<article class="card"><span class="tag">${t[0]}</span><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p><a class="more" href="${t[3]}">${t[4]}</a></article>`).join('\n');
   write('insights.html', page(b, 'insights.html', { title: 'Insights and tools · Rajkumar Rajagobalan', desc: 'Articles on running enterprise AI in delivery and operations, plus a framework, a reference guide, a command center app and a leadership diary.', canon: '/insights' },
-    phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Insights and tools I share', { sub: 'Lessons from real enterprise AI programmes, written up so other teams can use them: a book on using AI well, articles in English and Japanese, and free tools.', fig: [String(articles.length + 1), 'a book and articles, plus four free tools'] }) +
-    '\n' + bookBand('en').replace('<section class="book" id="book">', '<section class="book" id="book" style="padding-bottom:0">') +
+    phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Insights and tools I share', { sub: 'Lessons from real enterprise AI programmes, written up so other teams can use them: a book on using AI well, articles in English and Japanese, and Atlas.', fig: [String(articles.length + 1), 'a book and articles, plus Atlas and its companions'] }) +
+    '\n' + bookBand('en', '') +
     `\n<section><div class="wrap sdoc"><div class="smain">
 <div class="head"><h2 id="articles">Articles</h2><p>Practical answers to problems I see teams hit when AI meets SAP delivery and operations.</p></div>
 ${grid}\n${articles.map(card).join('\n')}\n</div>
-<div class="head" style="margin-top:64px"><h2 id="tools">Tools</h2><p>Practical material from real transformation programmes, free to use.</p></div>
+<div class="head" style="margin-top:64px"><h2 id="tools">Atlas and tools</h2><p>My framework and app for enterprise AI transformation, with the reading and reflection that go with them.</p></div>
 ${grid}\n${cards}\n</div>
 </div>
 ${ART.rail('en', b, '')}
 </div></section>`));
+  const JT = { 'tools/atlas.html': ['Atlas', 'エンタープライズAI変革のための私のフレームワークと、それを実行するアプリ。6つの柱、5段階の成熟度、ポートフォリオ・価値・ガバナンスの一元管理。', 'Atlasを見る'], 'tools/reference-guide.html': ['解説書', 'Atlasの背景にある解説書。各柱やカード、論点の考え方を詳しく説明します（英語）。', 'ガイドを読む'], 'tools/diary.html': ['振り返り', '12週間のプログラムに合わせて、毎週の学びを振り返るための個人用ダイアリー。', 'ダイアリーを開く'] };
+  const homeTools = (lang, b) => `<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">\n${tools.map(t => lang === 'en'
+    ? `      <article class="card"><span class="tag">${t[0]}</span><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p><a class="more" href="${b}${t[3]}">${t[4]}</a></article>`
+    : `      <article class="card"><span class="tag">${JT[t[3]][0]}</span><h3>${esc(t[1])}</h3><p>${JT[t[3]][1]}</p><a class="more" href="${b}${t[3]}">${JT[t[3]][2]}</a></article>`).join('\n')}\n    </div>`;
   // short article list and nav dropdowns on both home pages
   const homeList = (lang, b) => `<div class="arts">\n<h3>${lang === 'en' ? 'Latest articles' : '最新の記事'}</h3>\n<ul>${articles.filter(a => lang === 'en' || a.ja).map(a => `<li><a href="${b}${lang === 'en' ? '' : 'ja/'}insights/${a.slug}.html">${esc(lang === 'en' ? a.title_en : a.title_ja)}</a><span>${lang === 'en' ? a.minEn + ' min' : '約' + a.minJa + '分'}</span></li>`).join('')}</ul>\n${lang === 'en' ? '<a class="more" href="insights.html">All insights</a>' : ''}</div>`;
   for (const [f, lang, b] of [['index.html', 'en', ''], ['ja/index.html', 'ja', '../']]) {
     const fp = path.join(ROOT, f);
     let s = fs.readFileSync(fp, 'utf8');
     s = s.replace(/<!-- articles:start -->[\s\S]*?<!-- articles:end -->/, `<!-- articles:start -->\n${homeList(lang, b)}\n    <!-- articles:end -->`);
-    s = s.replace(/<!-- book:start -->[\s\S]*?<!-- book:end -->/, `<!-- book:start -->\n${bookBand(lang)}\n<!-- book:end -->`);
+    s = s.replace(/<!-- tools:start -->[\s\S]*?<!-- tools:end -->/, `<!-- tools:start -->\n${homeTools(lang, b)}\n    <!-- tools:end -->`);
+    s = s.replace(/<!-- book:start -->[\s\S]*?<!-- book:end -->/, `<!-- book:start -->\n${bookBand(lang, b)}\n<!-- book:end -->`);
     s = s.replace(/<!-- navdd:start -->[\s\S]*?<!-- navdd:end -->/, `<!-- navdd:start -->${navDropdowns(lang, b)}<!-- navdd:end -->`);
     fs.writeFileSync(fp, s);
   }

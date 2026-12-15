@@ -2,7 +2,7 @@
 // Content taken from the live pages on www.rajagobalan.com (15 Dec 2026).
 module.exports = function ({ page, phead, esc, write, LIVE, bullets }) {
   const b = '../';
-  const crumbs = name => [['index.html', 'Home'], ['insights.html', 'Insights'], [null, name]];
+  const crumbs = (name, parent = ['insights.html', 'Insights']) => [['index.html', 'Home'], parent, [null, name]];
   const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 
   // ---------- Framework ----------
@@ -38,85 +38,12 @@ module.exports = function ({ page, phead, esc, write, LIVE, bullets }) {
   <div><b>Level 3 · Existential</b><strong>Kill switch</strong>A $0.00 price, a PII leak or a safety failure: disconnect the API.</div>
 </div>`;
 
-  write('tools/framework.html', page(b, 'insights.html', { title: 'Atlas Framework · Enterprise AI Transformation · Rajkumar Rajagobalan', desc: 'An interactive framework to assess, align and accelerate enterprise AI transformation across six pillars.', canon: '/frameworks/enterprise-ai-transformation' },
-    phead(b, crumbs('Atlas Framework'), 'Atlas Framework', { sub: 'The enterprise AI transformation framework behind Atlas. Track readiness across six pillars, see where you sit on the maturity curve, and use the playbook to move from pilots to an AI-native operating model.', meta: ['Version 8.0', 'Reviewed 18 Jun 2026', 'Runs in the Atlas app'], fig: ['6 pillars', 'from business strategy to value realization, 37 checkpoints'] }) + `
-<section>
-  <div class="wrap">
-    <div class="head"><h2>Readiness tracker</h2><p>Tick what your organisation already has in place. Your progress stays in this browser only.</p></div>
-    <div class="prog"><span id="pct">0% complete</span><div class="bar"><i id="barfill" style="width:0"></i></div><button class="btn s" id="reset" type="button" style="background:none;cursor:pointer;min-height:40px;font:600 14px Inter,sans-serif">Reset</button></div>
-    <div class="tool">
-      <div class="pill-list" role="tablist" aria-label="Pillars" id="plist"></div>
-      <div class="pane" role="tabpanel" id="ppane" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-<section class="alt">
-  <div class="wrap">
-    <div class="head"><h2>Maturity model</h2><p>Five stages, from small pilots with no strategy to AI-native business processes.</p></div>
-    ${stepsHtml()}
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="head"><h2>Playbook</h2><p>Three executive views: where to invest, in what order, and what will stop you.</p></div>
-    <div class="edu">
-      <div><h3 style="margin-bottom:14px">Value matrix</h3>${matrix}</div>
-      <div>
-        <h3 style="margin-bottom:14px">Roadmap, 0–48 months</h3>
-        <ol class="tl" style="border-top:0">
-          <li style="grid-template-columns:110px minmax(0,1fr);padding:16px 0"><span class="yr">0–6 months</span><div><h3>Foundation</h3><p>Controller and shield, pricing API, data platform, AI governance office.</p></div></li>
-          <li style="grid-template-columns:110px minmax(0,1fr);padding:16px 0"><span class="yr">6–12 months</span><div><h3>Acceleration</h3><p>Agent A/B tests, triage, scaling across business units, bias guardrails.</p></div></li>
-          <li style="grid-template-columns:110px minmax(0,1fr);padding:16px 0"><span class="yr">12–48 months</span><div><h3>Scale</h3><p>Federated AI across the organisation, AI products as new revenue.</p></div></li>
-        </ol>
-        <h3 style="margin:24px 0 10px">Risk factors</h3>
-        <ul class="pillars"><li>Executive ownership gaps</li><li>Poor data quality</li><li>Fragmented pilots</li><li>Talent gaps</li><li>Weak governance</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="alt">
-  <div class="wrap">
-    <div class="head"><h2>Circuit breakers</h2><p>Hard-coded, deterministic limits that stop an AI system before it damages margin, brand or safety.</p></div>
-    ${tiers}
-    <div class="grid3" style="margin-top:28px">
-      <article class="card"><span class="tag">Agent architecture</span><h3>Agents managing agents</h3><p>A creative Merchant agent talks to the customer. A Controller agent silently audits its output. A deterministic Logic Gate checks every price against live systems.</p></article>
-      <article class="card"><span class="tag">Model routing</span><h3>Match compute to the task</h3><p>Small talk goes to small, fast models. High-empathy or high-reasoning work goes to frontier models. Stock, price, identity and policy checks go to deterministic APIs, never to an LLM guess.</p></article>
-      <article class="card"><span class="tag">Enterprise scenario</span><h3>100 pilots, no P&amp;L movement</h3><p>Rationalise into scalers, lab experiments, quick wins and distractions. Fund the scalers, stop the distractions.</p></article>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="head"><h2>12-week curriculum</h2><p>The pillars mapped into an executive learning and implementation sequence. For personal reflection alongside it, see the <a href="diary.html" style="color:var(--red)">AI Leadership Diary</a>.</p></div>
-    <ol class="weeks">${curriculum.map((c, i) => `<li><b>Week ${i + 1}</b><strong>${c}</strong></li>`).join('')}</ol>
-    <p style="margin-top:28px"><a class="btn p" href="reference-guide.html">Read the companion Reference Guide</a></p>
-  </div>
-</section>`,
-    `<script>
-{
-  const P = ${json(pillars)};
-  const KEY = 'rr-framework-v8';
-  let done = {}; try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  let cur = 0;
-  const list = document.getElementById('plist'), pane = document.getElementById('ppane');
-  const total = P.reduce((n, p) => n + p[3].length, 0);
-  const count = i => P[i][3].filter((_, j) => done[i + '.' + j]).length;
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
-  function render() {
-    list.innerHTML = P.map((p, i) => '<button role="tab" id="pt' + i + '" aria-selected="' + (i === cur) + '" data-i="' + i + '"><b>' + p[0] + '<span>' + count(i) + '/' + p[3].length + '</span></b>' + p[1] + '</button>').join('');
-    const p = P[cur];
-    pane.innerHTML = '<h3>' + p[0] + '</h3><p>' + p[2] + '</p><ul class="checks">' + p[3].map((c, j) => '<li><label><input type="checkbox" data-k="' + cur + '.' + j + '"' + (done[cur + '.' + j] ? ' checked' : '') + '><span>' + c + '</span></label></li>').join('') + '</ul>';
-    const n = Object.values(done).filter(Boolean).length, pc = Math.round(n / total * 100);
-    document.getElementById('pct').textContent = pc + '% complete';
-    document.getElementById('barfill').style.width = pc + '%';
-  }
-  list.addEventListener('click', e => { const t = e.target.closest('button'); if (t) { cur = +t.dataset.i; render(); document.getElementById('pt' + cur).focus(); } });
-  list.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cur = (cur + (e.key === 'ArrowDown' ? 1 : P.length - 1)) % P.length; render(); document.getElementById('pt' + cur).focus(); } });
-  pane.addEventListener('change', e => { const k = e.target.dataset.k; if (k) { done[k] = e.target.checked; save(); render(); } });
-  document.getElementById('reset').addEventListener('click', () => { done = {}; save(); render(); });
-  render();
-}
-</script>`));
+  // The framework now lives on the Atlas page; keep the old address working.
+  write('tools/framework.html', `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Atlas Framework · Rajkumar Rajagobalan</title>
+<meta http-equiv="refresh" content="0; url=atlas.html#framework"><link rel="canonical" href="${LIVE}/en/apps/atlas"></head>
+<body><p>The Atlas Framework is now part of the <a href="atlas.html#framework">Atlas page</a>.</p></body></html>
+`);
 
   // ---------- Reference Guide ----------
   const parts = [
@@ -142,127 +69,61 @@ module.exports = function ({ page, phead, esc, write, LIVE, bullets }) {
     ['XX', 'Top five failure factors', `<ul class="bul"><li>No executive ownership: AI delegated to IT, no board visibility.</li><li>Poor data quality: building models before foundations.</li><li>Talent shortage: no AI roles, no operating model, no AI translators.</li><li>Fragmented initiatives: 100 POCs and shadow AI, no portfolio strategy.</li><li>Weak governance: no ethics board, no R.A.I.S.E., no governance office.</li></ul>`],
     ['XXI', 'Senior partner\'s cheat sheet', `<p><b>Be decisive:</b> kill 60–70% of pilots and focus on 5–8 scalers. <b>Be empathetic:</b> design augmentation, not replacement. <b>Be fiduciary:</b> equity-adjusted ROI, circuit breakers and Sentinel are fiduciary duty, not compliance checkboxes.</p>`],
   ];
-  write('tools/reference-guide.html', page(b, 'insights.html', { title: 'Enterprise AI Reference Guide · Rajkumar Rajagobalan', desc: 'The operating manual behind the Atlas Framework: 21 parts on strategy, architecture, governance and value.', canon: '/insights/enterprise-ai-reference-guide' },
-    phead(b, crumbs('Reference Guide'), 'Enterprise AI Reference Guide', { sub: 'The framework is the dashboard. This guide is the operating manual: the context behind every card, exercise and talking point.', meta: ['Companion to Framework v8', 'Enterprise AI'], fig: ['21 parts', 'from strategic foundation to the senior partner\'s cheat sheet'] }) + `
+  write('tools/reference-guide.html', page(b, 'tools', { title: 'Enterprise AI Reference Guide · Rajkumar Rajagobalan', desc: 'The operating manual behind the Atlas Framework: 21 parts on strategy, architecture, governance and value.', canon: '/insights/enterprise-ai-reference-guide' },
+    phead(b, crumbs('Reference Guide', ['tools/atlas.html', 'Atlas']), 'Enterprise AI Reference Guide', { sub: 'The long-form manual behind Atlas: the reasoning behind every pillar, card and talking point. To run the framework, use the Atlas app.', meta: ['Companion to the Atlas Framework v8', 'Enterprise AI'], fig: ['21 parts', 'from strategic foundation to the senior partner\'s cheat sheet'] }) + `
 <section>
   <div class="wrap doc">
     <nav class="toc" aria-label="Contents">${parts.map(p => `<a href="#part-${p[0].toLowerCase()}">${p[0]}. ${esc(p[1])}</a>`).join('')}</nav>
     <div>
       ${parts.map(p => `<article class="part" id="part-${p[0].toLowerCase()}"><span class="pn2">Part ${p[0]}</span><h2>${esc(p[1])}</h2>${p[2]}</article>`).join('\n      ')}
       <p class="note">Preview: each part is condensed here. The full guide text moves over when the site is rebuilt from its source.</p>
-      <p style="margin-top:20px"><a class="btn p" href="framework.html">Open the interactive framework</a></p>
+      <p style="margin-top:20px"><a class="btn p" href="atlas.html">See Atlas: the framework and the app</a></p>
     </div>
   </div>
 </section>`));
 
-  // ---------- Atlas (formerly AI Transformation Command Center) ----------
+  // ---------- Atlas: the framework (method) and the app (software) on one page ----------
   const ATLAS = 'https://atlas.rajagobalan.com/';
-  // modules as shown in the live Atlas app (checked 15 Dec 2026)
-  const caps = [['Executive dashboard', 'Portfolio health score, active initiatives, value realisation and the governance inbox in one view.'], ['Transformation Office', 'Portfolios and a project register, with Scale, Soft Halt and Stop decisions for each initiative.'], ['Benefits register', 'Baseline and target values per project, for board-defensible value realisation.'], ['Governance inbox', 'Risks, decisions and review-before-accept proposals waiting for a ruling.'], ['Six Pillars readiness', 'The 37 foundation capabilities of the Atlas Framework, tracked across its six pillars.'], ['Maturity model and playbook', 'Where the organisation sits on the five-stage maturity path, with playbook framing for the next step.'], ['AI Coach and knowledge base', 'An AI coach to ask about the transformation, backed by a knowledge base and the reference material.'], ['12-week program and CEO scenarios', 'The weekly leadership programme, plus a briefing library of 14 board scenarios and 26 talking points.']];
-  const projects = [['Customer Service Automation', 'Active', 120000, 240], ['Predictive Demand Supply Chain', 'Planning', 250000, 310], ['Personalized Product Recommendation', 'Active', 85000, 190], ['AI Contract Security Review', 'Completed', 60000, 280]];
-  const uses = {
-    Healthcare: [['Predictive Patient Readmission Prevention', 'High', 'Medium', 240], ['AI-Powered Medical Coding Automation', 'High', 'High', 310], ['Clinical Trial Cohort Optimization', 'Medium', 'Low', 180]],
-    Finance: [['Real-Time AI Fraud Detection', 'Critical', 'Medium', 420], ['Automated Loan Underwriting Assistant', 'High', 'High', 280], ['Conversational AI Wealth Advisor', 'Medium', 'High', 190]],
-    Manufacturing: [['Predictive Maintenance in Manufacturing', 'High', 'Medium', 340], ['AI Automated Visual Quality Inspection', 'High', 'High', 270], ['Supply Chain Intelligent Inventory Optimization', 'Medium', 'Medium', 220]],
-    Retail: [['AI Dynamic Pricing Optimization', 'High', 'Medium', 290], ['Automated Inventory Replenishment Engineering', 'High', 'High', 250], ['Hyper-Personalized Promotion Engine', 'Medium', 'High', 210]],
-  };
-  const money = n => '$' + n.toLocaleString('en-US');
-  write('tools/atlas.html', page(b, 'insights.html', { title: 'Atlas · Enterprise AI Transformation Operating System · Rajkumar Rajagobalan', desc: 'Atlas is the enterprise AI transformation operating system: vision, portfolios, projects, the six pillars, evidence and value realisation in one place.', canon: '/apps/atlas' },
-    phead(b, crumbs('Atlas'), 'Atlas', { sub: 'The enterprise AI transformation operating system: one place for vision, portfolios, projects, the six pillars, evidence and value realisation. Formerly the AI Transformation Command Center.', meta: ['Application', 'Live at atlas.rajagobalan.com'], fig: ['8', 'modules in the live app'] }) + `
+  // app modules as shown in the live Atlas app (checked 15 Dec 2026)
+  const caps = [['Executive dashboard', 'Portfolio health score, active initiatives, value realisation and the governance inbox in one view.'], ['Transformation Office', 'Portfolios and a project register, with Scale, Soft Halt and Stop decisions for each initiative.'], ['Benefits register', 'Baseline and target values per project, for board-defensible value realisation.'], ['Governance inbox', 'Risks, decisions and review-before-accept proposals waiting for a ruling.'], ['Six Pillars readiness', 'All 37 checkpoints of the framework, tracked and saved as you go.'], ['Maturity model and playbook', 'Where the organisation sits on the five-stage path, with playbook framing for the next step.'], ['AI Coach and knowledge base', 'An AI coach to ask about the transformation, backed by a knowledge base and reference material.'], ['12-week program and CEO scenarios', 'The weekly leadership programme, plus 14 board scenarios and 26 talking points.']];
+  write('tools/atlas.html', page(b, 'tools', { title: 'Atlas · Enterprise AI Transformation · Rajkumar Rajagobalan', desc: 'Atlas is a framework and an app for enterprise AI transformation: six pillars, a five-stage maturity path, and one place to run portfolios, value and governance.', canon: '/apps/atlas' },
+    phead(b, [['index.html', 'Home'], [null, 'Atlas']], 'Atlas', { sub: 'My approach to enterprise AI transformation, in two parts: the Atlas Framework, which says what to build and in what order, and the Atlas app, where you run it.', meta: ['Framework v8', 'App live at atlas.rajagobalan.com'], fig: ['6 pillars', '37 checkpoints, five maturity stages'] }) + `
 <section class="launch">
-  <div class="wrap"><div class="launchbar"><div><b>Atlas is live</b><span>The full app at atlas.rajagobalan.com opens in a new tab.</span></div><a class="btn p" href="${ATLAS}" target="_blank" rel="noopener">Open Atlas</a></div></div>
+  <div class="wrap"><div class="launchbar"><div><b>Run it in the Atlas app</b><span>Track the 37 checkpoints, your portfolio, value and governance at atlas.rajagobalan.com.</span></div><a class="btn p" href="${ATLAS}" target="_blank" rel="noopener">Open Atlas</a></div></div>
 </section>
-<section>
+<section id="framework">
   <div class="wrap">
-    <div class="head"><h2>Quick demo</h2><p>A taste of the ideas on sample data for a mid-size enterprise. The full experience is in Atlas.</p></div>
-    <div class="tabs" role="tablist" aria-label="Demo views">
-      <button role="tab" aria-selected="true" aria-controls="v-portfolio" id="t-portfolio">Portfolio</button>
-      <button role="tab" aria-selected="false" aria-controls="v-maturity" id="t-maturity">Maturity</button>
-      <button role="tab" aria-selected="false" aria-controls="v-roi" id="t-roi">ROI simulator</button>
-      <button role="tab" aria-selected="false" aria-controls="v-discovery" id="t-discovery">Discovery</button>
-    </div>
-    <div class="pane" role="tabpanel" id="v-portfolio" aria-labelledby="t-portfolio">
-      <h3>Portfolio</h3><p>Every AI project's phase, investment and estimated return.</p>
-      <div class="scroll"><table class="tbl"><thead><tr><th>Project</th><th>Status</th><th class="n">Spend</th><th class="n">Est. ROI</th></tr></thead><tbody>
-      ${projects.map(p => `<tr><td>${p[0]}</td><td><span class="st${p[1] === 'Active' ? ' a' : p[1] === 'Completed' ? ' c' : ''}">${p[1]}</span></td><td class="n">${money(p[2])}</td><td class="n">${p[3]}%</td></tr>`).join('')}
-      </tbody></table></div>
-      <div class="kpis"><div><b>${money(projects.reduce((n, p) => n + p[2], 0))}</b><span>Total spend</span></div><div><b>${Math.round(projects.reduce((n, p) => n + p[2] * p[3], 0) / projects.reduce((n, p) => n + p[2], 0))}%</b><span>Spend-weighted ROI</span></div><div><b>${projects.length}</b><span>Projects</span></div></div>
-    </div>
-    <div class="pane" role="tabpanel" id="v-maturity" aria-labelledby="t-maturity" hidden>
-      <h3>Maturity self-assessment</h3><p>Score each domain from 1 to 4.</p>
-      <div id="sliders"></div>
-      <div class="kpis"><div><b id="mavg">2.4</b><span>Average score out of 4</span></div><div><b id="mstage">AI Scaling</b><span>Framework maturity stage</span></div></div>
-      <div style="margin-top:18px" id="msteps">${stepsHtml(2)}</div>
-    </div>
-    <div class="pane" role="tabpanel" id="v-roi" aria-labelledby="t-roi" hidden>
-      <h3>ROI and financial projections</h3><p>Annual figures in US dollars.</p>
-      <form class="form" id="roi">
-        <label>Current revenue<input type="number" id="r-rev" value="10000000" min="0" step="100000" inputmode="numeric"></label>
-        <label>Current cost<input type="number" id="r-cost" value="8000000" min="0" step="100000" inputmode="numeric"></label>
-        <label>Implementation spend<input type="number" id="r-spend" value="500000" min="1" step="10000" inputmode="numeric"></label>
-        <label>Revenue growth %<input type="number" id="r-g" value="15" min="0" max="100" step="1" inputmode="decimal"></label>
-        <label>Operational savings %<input type="number" id="r-s" value="10" min="0" max="100" step="1" inputmode="decimal"></label>
-      </form>
-      <div class="kpis" id="roiout"></div>
-    </div>
-    <div class="pane" role="tabpanel" id="v-discovery" aria-labelledby="t-discovery" hidden>
-      <h3>Discovery</h3><p>Ranked AI use cases by industry, impact and feasibility.</p>
-      <div class="form" style="max-width:320px;margin-bottom:16px"><label>Industry<select id="ind">${Object.keys(uses).map(k => `<option>${k}</option>`).join('')}</select></label></div>
-      <div class="scroll"><table class="tbl"><thead><tr><th>Use case</th><th>Impact</th><th>Feasibility</th><th class="n">Est. ROI</th></tr></thead><tbody id="uses"></tbody></table></div>
-    </div>
+    <div class="head"><h2>The framework: six pillars</h2><p>Business strategy on top, data, technology and operating model in the middle, governance and value underneath.</p></div>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">${pillars.map((p, i) => `<article class="card"><span class="tag">Pillar ${i + 1} · ${p[3].length} checkpoints</span><h3>${esc(p[0])}</h3><p><strong>${esc(p[1])}</strong> ${esc(p[2])}</p></article>`).join('')}</div>
   </div>
 </section>
 <section class="alt">
   <div class="wrap">
-    <div class="head"><h2>What's inside Atlas</h2><p>The live app runs the whole transformation, from portfolio to board reporting.</p></div>
+    <div class="head"><h2>Five stages of maturity</h2><p>From small pilots with no strategy to AI-native business processes. Atlas shows which stage you are in.</p></div>
+    ${stepsHtml(-1)}
+  </div>
+</section>
+<section id="app">
+  <div class="wrap">
+    <div class="head"><h2>The app: what's inside Atlas</h2><p>Everything the framework asks for, in one working tool, from portfolio to board reporting.</p></div>
     <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${caps.map(c => `<article class="card"><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join('')}</div>
     <p style="margin-top:28px"><a class="btn p" href="${ATLAS}" target="_blank" rel="noopener">Open Atlas</a></p>
-    <p class="note" style="margin-top:20px">Related: <a href="framework.html" style="color:var(--red)">Framework</a> and <a href="reference-guide.html" style="color:var(--red)">Reference Guide</a>.</p>
   </div>
-</section>`,
-    `<script>
-{
-  const tabs = [...document.querySelectorAll('[role=tab]')];
-  function show(t) { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); }
-  tabs.forEach((t, i) => { t.addEventListener('click', () => show(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; show(n); n.focus(); } }); });
-
-  const D = [['Strategy', 3], ['Data assets', 2], ['Technology', 3], ['People and culture', 2], ['Governance', 2]];
-  const S = ['AI Curiosity', 'AI Experimentation', 'AI Scaling', 'AI-Driven', 'AI-Native'];
-  const sl = document.getElementById('sliders');
-  sl.innerHTML = D.map((d, i) => '<div class="rng"><label for="m' + i + '">' + d[0] + '</label><input type="range" id="m' + i + '" min="1" max="4" step="1" value="' + d[1] + '"><b id="mv' + i + '">' + d[1] + '/4</b></div>').join('');
-  function mat() {
-    const v = D.map((_, i) => +document.getElementById('m' + i).value);
-    v.forEach((x, i) => document.getElementById('mv' + i).textContent = x + '/4');
-    const avg = v.reduce((a, c) => a + c, 0) / v.length;
-    const st = Math.min(4, Math.max(0, Math.round((avg - 1) / 3 * 4)));
-    document.getElementById('mavg').textContent = avg.toFixed(1);
-    document.getElementById('mstage').textContent = S[st];
-    document.querySelectorAll('#msteps li').forEach((li, i) => li.classList.toggle('on', i === st));
-  }
-  sl.addEventListener('input', mat); mat();
-
-  const f = n => '$' + Math.round(n).toLocaleString('en-US');
-  const val = id => Math.max(0, +document.getElementById(id).value || 0);
-  function roi() {
-    const up = val('r-rev') * val('r-g') / 100, sv = val('r-cost') * val('r-s') / 100, sp = Math.max(1, val('r-spend')), tot = up + sv;
-    const k = [[f(up), 'Revenue uplift'], [f(sv), 'Cost savings'], [f(tot), 'Total annual benefit'], [f(tot - sp), 'Net benefit, year 1'], [Math.round(tot / sp * 100) + '%', 'Estimated ROI'], [(tot > 0 ? (sp / (tot / 12)).toFixed(1) + ' mo' : 'n/a'), 'Payback period']];
-    document.getElementById('roiout').innerHTML = k.map(x => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('');
-  }
-  document.getElementById('roi').addEventListener('input', roi);
-  document.getElementById('roi').addEventListener('submit', e => e.preventDefault());
-  roi();
-
-  const U = ${json(uses)};
-  const ind = document.getElementById('ind');
-  function disc() { document.getElementById('uses').innerHTML = U[ind.value].map(u => '<tr><td>' + u[0] + '</td><td>' + u[1] + '</td><td>' + u[2] + '</td><td class="n">' + u[3] + '%</td></tr>').join(''); }
-  ind.addEventListener('change', disc); disc();
-}
-</script>`));
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="head"><h2>Go deeper</h2><p>The background reading behind Atlas.</p></div>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+      <article class="card"><span class="tag">Reading</span><h3>Enterprise AI Reference Guide</h3><p>The long-form manual: the reasoning behind every pillar, card and talking point, in 21 parts.</p><a class="more" href="reference-guide.html">Read the guide</a></article>
+      <article class="card"><span class="tag">Reflection</span><h3>AI Leadership Diary</h3><p>A private place to reflect each week while you work through the 12-week programme.</p><a class="more" href="diary.html">Open the diary</a></article>
+    </div>
+  </div>
+</section>`));
 
   // ---------- Diary ----------
   const weeks = ['Economic discipline', 'Intelligence & autonomy', 'Strategic value pools', 'Data foundations', 'Architecture as economics', 'Bounded autonomy', 'Decision rights', 'Trust & legitimacy', 'Earned adoption', 'Industry advantage', 'Value realization', 'Leadership legacy'];
   const phases = [['Build the foundation', 0], ['Shape the enterprise', 4], ['Lead the transformation', 8]];
-  write('tools/diary.html', page(b, 'insights.html', { title: 'AI Leadership Diary · Rajkumar Rajagobalan', desc: 'A private twelve-week space for leaders to reflect on AI, decisions and leadership.', canon: '/diary' },
+  write('tools/diary.html', page(b, 'tools', { title: 'AI Leadership Diary · Rajkumar Rajagobalan', desc: 'A private twelve-week space for leaders to reflect on AI, decisions and leadership.', canon: '/diary' },
     phead(b, crumbs('AI Leadership Diary'), 'AI Leadership Diary', { sub: 'A private, twelve-week space to reflect on AI, decisions and leadership, one theme each week.', meta: ['Private app', 'Access by request'], fig: ['12 weeks', 'in three phases, from economic discipline to leadership legacy'] }) + `
 <section>
   <div class="wrap">
