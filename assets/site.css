@@ -395,3 +395,17 @@ header .brand{flex-shrink:0}
 .launchbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;border:1.5px solid var(--red);border-radius:16px;padding:18px 22px}
 .launchbar b{display:block;font:700 18px "Inter Tight",sans-serif}
 .launchbar span{color:var(--mute);font-size:15px}
+
+/* book feature */
+.book{padding:clamp(56px,7vw,88px) 0}
+.bookgrid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;border-radius:6px 14px 14px 6px;padding:22px;overflow:hidden;text-decoration:none;color:#fff;background:radial-gradient(120% 70% at 70% 30%,#1f4f8f 0%,#0d2547 45%,#081a33 100%);box-shadow:0 24px 50px -24px rgb(8 26 51 / .6),inset 6px 0 0 rgb(255 255 255 / .08)}
+.cover i{position:absolute;left:28%;top:12%;width:62%;aspect-ratio:1;border-radius:50%;border:10px solid rgb(120 190 255 / .35);box-shadow:0 0 40px rgb(80 160 255 / .35),inset 0 0 30px rgb(80 160 255 / .3);transform:rotate(-25deg) scaleY(.7)}
+.cover b{position:relative;font:400 30px/1.05 Georgia,"Times New Roman",serif}
+.cover small{position:relative;margin-top:10px;font-size:12.5px;opacity:.85;border-top:1px solid rgb(255 160 90 / .7);padding-top:8px}
+.book h2{font-size:clamp(30px,3.6vw,44px);margin:10px 0 8px}
+.book .bsub{font-size:19px;font-weight:600;margin:0 0 12px}
+.book p{color:var(--mute);max-width:40em}
+.bfacts{list-style:none;margin:18px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--mute)}
+.bfacts b{color:var(--red);font:700 20px "Inter Tight",sans-serif;margin-right:4px}
+@media(max-width:700px){.bookgrid{grid-template-columns:minmax(0,1fr)}.cover{max-width:200px}}

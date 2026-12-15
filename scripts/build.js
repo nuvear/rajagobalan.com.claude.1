@@ -131,6 +131,35 @@ const tools = [
   ['Reflection', 'AI Leadership Diary', 'A twelve-week space to reflect on AI, decisions and leadership, from economic discipline to leadership legacy.', 'tools/diary.html', 'Open the diary'],
 ];
 
+// Book (live on the main site, its own design)
+const BOOK = { url: `${LIVE}/using-ai-well/`, title: 'Using AI Well', sub: 'How AI assistants work, what they can do, and how to check their work',
+  edition: 'First edition · 15 December 2026', parts: 6, chapters: 18, appendices: 8 };
+function bookBand(lang) {
+  const en = lang === 'en';
+  const cover = `<a class="cover" href="${BOOK.url}" aria-hidden="true" tabindex="-1"><i></i><b>Using AI Well</b><small>Rajkumar Rajagobalan</small></a>`;
+  return en ? `<section class="book" id="book"><div class="wrap bookgrid">
+  ${cover}
+  <div>
+    <span class="tag">New book · ${BOOK.edition.replace('First edition · ', 'first edition, ')}</span>
+    <h2>${BOOK.title}</h2>
+    <p class="bsub">${BOOK.sub}.</p>
+    <p>For people who use AI assistants at work and at home and want to use them well: roughly how they work, what they can and can't do, and how to check what they give back. No programming needed.</p>
+    <ul class="bfacts"><li><b>${BOOK.parts}</b> parts</li><li><b>${BOOK.chapters}</b> chapters</li><li><b>${BOOK.appendices}</b> appendices</li><li>Reading paths for beginners, working professionals and business leaders</li></ul>
+    <div class="cta"><a class="btn p" href="${BOOK.url}">Start reading</a></div>
+  </div>
+</div></section>` : `<section class="book" id="book" lang="ja"><div class="wrap bookgrid">
+  ${cover}
+  <div>
+    <span class="tag">新刊 · 2026年12月15日 初版（英語）</span>
+    <h2 lang="en">${BOOK.title}</h2>
+    <p class="bsub">AIアシスタントの仕組み、できること、そして出力の確かめ方。</p>
+    <p>仕事でも家庭でもAIアシスタントを使い、上手に活用したい方のための本です。仕組みの概要、できることとできないこと、返ってきた内容の確かめ方を解説します。プログラミングの知識は不要です。</p>
+    <ul class="bfacts"><li><b>${BOOK.parts}</b>部</li><li><b>${BOOK.chapters}</b>章</li><li>付録<b>${BOOK.appendices}</b></li><li>初心者・実務担当者・経営層向けの読み方ガイド付き</li></ul>
+    <div class="cta"><a class="btn p" href="${BOOK.url}">読む（英語）</a></div>
+  </div>
+</div></section>`;
+}
+
 // ---------- chrome ----------
 const NAV = [['experience/index.html', 'Experience'], ['ventures/index.html', 'Ventures'], ['education/index.html', 'Education'], ['credentials.html', 'Credentials'], ['insights.html', 'Insights']];
 
@@ -184,7 +213,8 @@ function navDropdowns(lang, b, onIns = false) {
   const tl = tools.map(t => `<a href="${b}${t[3]}"><b>${esc(t[1])}</b><small>${esc(t[0])}</small></a>`).join('');
   const insHref = en ? `${b}insights.html` : `${b}ja/index.html#insights`;
   const toolHref = en ? `${b}insights.html#tools` : `${b}ja/index.html#insights`;
-  return `<div class="dd"><a class="ddt" href="${insHref}"${onIns ? ' aria-current="page"' : ''}>${en ? 'Insights' : '知見'}</a><div class="ddm">${art}<a class="ddall" href="${insHref}">${en ? 'All insights' : '知見の一覧へ'}</a></div></div>
+  const bk = `<a href="${BOOK.url}"><b>${BOOK.title}</b><small>${en ? 'Book · new' : '書籍 · 新刊（英語）'}</small></a>`;
+  return `<div class="dd"><a class="ddt" href="${insHref}"${onIns ? ' aria-current="page"' : ''}>${en ? 'Insights' : '知見'}</a><div class="ddm">${bk}${art}<a class="ddall" href="${insHref}">${en ? 'All insights' : '知見の一覧へ'}</a></div></div>
       <div class="dd"><a class="ddt" href="${toolHref}">${en ? 'Tools' : 'ツール'}</a><div class="ddm">${tl}</div></div>`;
 }
 
@@ -275,7 +305,7 @@ const facts = rows => `<aside class="facts"><dl>${rows.filter(r => r[1]).map(([k
 const bullets = pts => pts.length ? `<ul class="bul">${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
 const chips = s => `<div><dt style="font-size:14px;color:var(--mute);margin-bottom:8px">Skills</dt><ul class="pillars">${s.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 
-const ART = require('./articles.js')({ ROOT, page, phead, esc, write, tools });
+const ART = require('./articles.js')({ ROOT, page, phead, esc, write, tools, BOOK });
 
 // ---------- experience ----------
 {
@@ -374,7 +404,8 @@ const articles = ART.arts;
   const card = a => `<article class="card art-card"><span class="tag">${esc(a.section_en)} · ${a.minEn} min</span><h3>${esc(a.title_en)}</h3><p>${esc(a.summary_en)}</p><a class="more" href="insights/${a.slug}.html">Read the article</a></article>`;
   const cards = tools.map(t => `<article class="card"><span class="tag">${t[0]}</span><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p><a class="more" href="${t[3]}">${t[4]}</a></article>`).join('\n');
   write('insights.html', page(b, 'insights.html', { title: 'Insights and tools · Rajkumar Rajagobalan', desc: 'Articles on running enterprise AI in delivery and operations, plus a framework, a reference guide, a command center app and a leadership diary.', canon: '/insights' },
-    phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Insights and tools I share', { sub: 'Lessons from real enterprise AI programmes, written up so other teams can use them. Every article is in English and Japanese.', fig: [String(articles.length), 'articles, plus four free tools'] }) +
+    phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Insights and tools I share', { sub: 'Lessons from real enterprise AI programmes, written up so other teams can use them: a book on using AI well, articles in English and Japanese, and free tools.', fig: [String(articles.length + 1), 'a book and articles, plus four free tools'] }) +
+    '\n' + bookBand('en').replace('<section class="book" id="book">', '<section class="book" id="book" style="padding-bottom:0">') +
     `\n<section><div class="wrap sdoc"><div class="smain">
 <div class="head"><h2 id="articles">Articles</h2><p>Practical answers to problems I see teams hit when AI meets SAP delivery and operations.</p></div>
 ${grid}\n${articles.map(card).join('\n')}\n</div>
@@ -389,6 +420,7 @@ ${ART.rail('en', b, '')}
     const fp = path.join(ROOT, f);
     let s = fs.readFileSync(fp, 'utf8');
     s = s.replace(/<!-- articles:start -->[\s\S]*?<!-- articles:end -->/, `<!-- articles:start -->\n${homeList(lang, b)}\n    <!-- articles:end -->`);
+    s = s.replace(/<!-- book:start -->[\s\S]*?<!-- book:end -->/, `<!-- book:start -->\n${bookBand(lang)}\n<!-- book:end -->`);
     s = s.replace(/<!-- navdd:start -->[\s\S]*?<!-- navdd:end -->/, `<!-- navdd:start -->${navDropdowns(lang, b)}<!-- navdd:end -->`);
     fs.writeFileSync(fp, s);
   }

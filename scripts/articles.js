@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-module.exports = function ({ ROOT, page, phead, esc, write, tools }) {
+module.exports = function ({ ROOT, page, phead, esc, write, tools, BOOK }) {
   const dir = path.join(ROOT, 'content', 'insights');
   const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort();
 
@@ -87,7 +87,8 @@ module.exports = function ({ ROOT, page, phead, esc, write, tools }) {
     const groups = [...groupsOf(lang)].map(([k, list]) => `<h4>${esc(k)}</h4><ul>${list.map(a => `<li><a href="${b}${en ? '' : 'ja/'}insights/${a.slug}.html"${a.slug === current ? ' aria-current="page"' : ''}>${esc(en ? a.title_en.split(':')[0] : a.title_ja.split('：')[0])}</a></li>`).join('')}</ul>`).join('');
     const tl = `<h4>${en ? 'Tools' : 'ツール'}</h4><ul>${tools.map(t => `<li><a href="${b}${t[3]}"${t[3] === current ? ' aria-current="page"' : ''}>${esc(t[1])}</a></li>`).join('')}</ul>`;
     const all = en ? `<a class="more" href="${b}insights.html">All insights</a>` : `<a class="more" href="${b}ja/index.html#insights">知見の一覧へ</a>`;
-    return `<aside class="srail"><nav aria-label="${en ? 'Insights section' : '知見'}"><p class="srh">${en ? 'Articles' : '記事'}</p>${groups}${tl}${all}</nav></aside>`;
+    const bk = `<p class="srh">${en ? 'Book' : '書籍'}</p><ul><li><a href="${BOOK.url}">${BOOK.title}${en ? '' : '（英語）'}</a></li></ul>`;
+    return `<aside class="srail"><nav aria-label="${en ? 'Insights section' : '知見'}">${bk}<p class="srh" style="margin-top:22px">${en ? 'Articles' : '記事'}</p>${groups}${tl}${all}</nav></aside>`;
   };
 
   const build = () => arts.forEach((a, i) => {
