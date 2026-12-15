@@ -1,0 +1,17 @@
+{
+  "sample": true,
+  "asOf": "2026-12-15",
+  "agents": [
+    { "name": "Effort estimation agent", "does": "Turns SAP S/4HANA scope into a verified effort estimate and analysis workbook for pre-sales.", "platform": "SAP BTP + Claude", "client": "SAP partner, Japan", "status": "production", "since": "2026-10" },
+    { "name": "Migration analysis agent", "does": "Analyses an SAP object inventory and drafts the migration impact report in English and Japanese.", "platform": "SAP BTP + Claude", "client": "SAP partner, Japan", "status": "pilot", "since": "2026-11" },
+    { "name": "Pre-sales advisor agent", "does": "Answers solution questions from live SAP data during pre-sales conversations.", "platform": "SAP BTP + Claude", "client": "SAP partner, Japan", "status": "pilot", "since": "2026-11" },
+    { "name": "Delivery status agent", "does": "Drafts weekly delivery status reports from project tools for review by the delivery lead.", "platform": "Claude", "client": "SAP partner, Japan", "status": "building", "since": "2026-12" }
+  ],
+  "training": [
+    { "date": "2026-09-20", "org": "SAP partner, Japan", "programme": "AI fluency foundations", "people": 24 },
+    { "date": "2026-10-11", "org": "SAP partner, Japan", "programme": "AI fluency foundations", "people": 31 },
+    { "date": "2026-10-25", "org": "SAP partner, Japan", "programme": "AI-assisted delivery", "people": 18 },
+    { "date": "2026-11-15", "org": "SAP partner, Japan", "programme": "AI-assisted delivery", "people": 22 },
+    { "date": "2026-12-06", "org": "SAP partner, Japan", "programme": "Building AI agents", "people": 12 }
+  ]
+}

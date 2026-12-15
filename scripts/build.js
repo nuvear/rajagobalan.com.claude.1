@@ -196,6 +196,8 @@ function footer(b, extra = '') {
     <span>© 2026 Rajkumar Rajagobalan</span>
     <nav aria-label="Footer">
 ${NAV.map(([h, t]) => `      <a href="${b}${h}">${t}</a>`).join('\n')}
+      <a href="${b}agents.html">Enterprise AI agents</a>
+      <a href="${b}ai-fluency.html">AI fluency</a>
       <a href="${LIVE}/diary">AI Leadership Diary</a>
       <a href="${LINKEDIN}">LinkedIn</a>
       <a href="${b}ja/index.html" lang="ja">日本語</a>
@@ -355,5 +357,6 @@ ${prevNext(b, 'education', education, i, 'education')}
 }
 
 require('./tools.js')({ page, phead, esc, write, LIVE, bullets });
+require('./scorecard.js')({ ROOT, page, phead, esc, write });
 
 console.log('built', 2 + experience.length + 1 + ventures.length + 1 + education.length + 2, 'pages');
