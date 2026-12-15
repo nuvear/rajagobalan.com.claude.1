@@ -9,6 +9,7 @@ open `index.html` in a browser.
 | --- | --- |
 | `index.html` | English home page (written by hand) |
 | `ja/index.html` | Japanese home page (written by hand) |
+| `content/insights/*.md` | Insight articles (EN and JA) built into `insights/` and `ja/insights/` by `scripts/articles.js` |
 | `assets/site.css` | The brand theme: colour tokens, type, every component |
 | `assets/bridge.svg.html` | Golden Gate Bridge line art, reused in every page head |
 | `scripts/build.js` | Generates the interior pages from the data at its top |
@@ -26,5 +27,5 @@ Content is synced to the LinkedIn profile (linkedin.com/in/rajkumar-rajagobalan)
 - Replace the sample data in `data/scorecard.json` with real agents and sessions, set `"sample": false`, then run `node scripts/build.js`.
 
 - Copy `raj-headshot.png` from the current site into the root. Until then the page shows an "RR" monogram.
-- Interior pages are English only; the Japanese home links to them. Japanese copy needs a native-reader check.
+- Interior pages are English only; the Japanese home links to them. The four insight articles also have Japanese pages (`ja/insights/`). All Japanese copy needs a native-reader check.
 - The Reference Guide page is condensed; move the full text over from its source. The full Command Center app and the signed-in Diary stay on the live site.

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「真実を映す鏡」としてのAI：コード生成で上流設計のギャップを可視化する · Rajkumar Rajagobalan</title>
+<meta name="description" content="ソフトウェア開発における生成AIの最大の価値は、コードを速く書くことではなく、書かれていない前提を勝手に置かないことにあるのかもしれません。コード生成を最も速い設計レビューの手段に変える方法をご紹介します。">
+<link rel="canonical" href="https://www.rajagobalan.com/ja/insights/ai-as-a-truth-mirror">
+<meta property="og:type" content="website">
+<meta property="og:title" content="「真実を映す鏡」としてのAI：コード生成で上流設計のギャップを可視化する · Rajkumar Rajagobalan">
+<meta property="og:description" content="ソフトウェア開発における生成AIの最大の価値は、コードを速く書くことではなく、書かれていない前提を勝手に置かないことにあるのかもしれません。コード生成を最も速い設計レビューの手段に変える方法をご紹介します。">
+<meta property="og:image" content="https://www.rajagobalan.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../../index.html" aria-label="Rajkumar Rajagobalan, home"><span class="mark" aria-hidden="true">RR</span>Rajkumar Rajagobalan <span class="badge">Stanford GSB alum</span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="../../experience/index.html">Experience</a>
+      <a href="../../ventures/index.html">Ventures</a>
+      <a href="../../education/index.html">Education</a>
+      <a href="../../credentials.html">Credentials</a>
+      <a href="../../insights.html" aria-current="page">Insights</a>
+      <a class="lang" href="../../ja/index.html" hreflang="ja" lang="ja">日本語</a>
+      <a class="btn p" href="#contact">Start a conversation</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="phead" lang="ja">
+  <svg class="gg" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M155 36h6l2 212h-10z"/><path d="M179 36h6l2 212h-10z"/><rect x="155" y="58" width="30" height="5"/><rect x="155" y="96" width="30" height="5"/><rect x="155" y="134" width="30" height="5"/><rect x="155" y="172" width="30" height="5"/><rect x="153" y="32" width="34" height="6"/><path d="M415 36h6l2 212h-10z"/><path d="M439 36h6l2 212h-10z"/><rect x="415" y="58" width="30" height="5"/><rect x="415" y="96" width="30" height="5"/><rect x="415" y="134" width="30" height="5"/><rect x="415" y="172" width="30" height="5"/><rect x="413" y="32" width="34" height="6"/><rect x="0" y="212" width="600" height="7"/><path d="M0 219h600v3H0z" opacity=".6"/></g><g fill="none" stroke="currentColor"><path d="M0 200.0 L6 191.1 L12 182.3 L18 173.8 L24 165.4 L30 157.3 L36 149.3 L42 141.6 L48 134.1 L54 126.8 L60 119.7 L66 112.9 L72 106.3 L78 99.9 L84 93.8 L90 87.9 L96 82.3 L102 76.9 L108 71.9 L114 67.1 L120 62.6 L126 58.4 L132 54.6 L138 51.1 L144 47.9 L150 45.2 L156 42.9 L162 41.2 L168 40.1 L174 49.6 L180 63.4 L186 76.5 L192 89.0 L198 100.7 L204 111.8 L210 122.3 L216 132.0 L222 141.1 L228 149.5 L234 157.3 L240 164.3 L246 170.7 L252 176.5 L258 181.5 L264 185.9 L270 189.6 L276 192.6 L282 195.0 L288 196.7 L294 197.7 L300 198.0 L306 197.7 L312 196.7 L318 195.0 L324 192.6 L330 189.6 L336 185.9 L342 181.5 L348 176.5 L354 170.7 L360 164.3 L366 157.3 L372 149.5 L378 141.1 L384 132.0 L390 122.3 L396 111.8 L402 100.7 L408 89.0 L414 76.5 L420 63.4 L426 49.6 L432 40.1 L438 41.2 L444 42.9 L450 45.2 L456 47.9 L462 51.1 L468 54.6 L474 58.4 L480 62.6 L486 67.1 L492 71.9 L498 76.9 L504 82.3 L510 87.9 L516 93.8 L522 99.9 L528 106.3 L534 112.9 L540 119.7 L546 126.8 L552 134.1 L558 141.6 L564 149.3 L570 157.3 L576 165.4 L582 173.8 L588 182.3 L594 191.1 L600 200.0" stroke-width="2.4"/><path d="M12 182.3V212M24 165.4V212M36 149.3V212M48 134.1V212M60 119.7V212M72 106.3V212M84 93.8V212M96 82.3V212M108 71.9V212M120 62.6V212M132 54.6V212M144 47.9V212M192 89.0V212M204 111.8V212M216 132.0V212M228 149.5V212M240 164.3V212M252 176.5V212M264 185.9V212M276 192.6V212M288 196.7V212M300 198.0V212M312 196.7V212M324 192.6V212M336 185.9V212M348 176.5V212M360 164.3V212M372 149.5V212M384 132.0V212M396 111.8V212M408 89.0V212M456 47.9V212M468 54.6V212M480 62.6V212M492 71.9V212M504 82.3V212M516 93.8V212M528 106.3V212M540 119.7V212M552 134.1V212M564 149.3V212M576 165.4V212M588 182.3V212" stroke-width=".8" opacity=".7"/><path d="M0 262h600M30 276h540M80 290h440" stroke-width="1" opacity=".45" stroke-dasharray="14 10"/></g></svg>
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="../../ja/index.html">ホーム</a><span aria-hidden="true">/</span><a href="../../ja/index.html#insights">知見</a><span aria-hidden="true">/</span><span>記事</span></nav>
+      <h1>「真実を映す鏡」としてのAI：コード生成で上流設計のギャップを可視化する</h1>
+      <p class="sub">ソフトウェア開発における生成AIの最大の価値は、コードを速く書くことではなく、書かれていない前提を勝手に置かないことにあるのかもしれません。コード生成を最も速い設計レビューの手段に変える方法をご紹介します。</p>
+      <p class="meta">インサイト · 約7分</p>
+    </div>
+    <div></div>
+  </div>
+</div>
+<section lang="ja"><div class="wrap detail">
+  <article class="art">
+<p>多くの設計書は、見た目ほど完全ではありません。ルールが曖昧なまま残り、エッジケースが抜け落ち、関係者が「わかっているつもり」の期待は書かれないままになります。こうしたギャップは、たいていテスト工程まで表に出ず、見つかった時点では修正のコストが高くなっています。</p>
+<p>コード生成は、この状況を変えます。設計書からコードを生成するとき、AIは強いスポットライトのように、曖昧なルール、抜け落ちたエッジケース、そして普段は人が読み流している暗黙の期待を照らし出します。AIの誤りに見えるものは、実は上流の欠陥がその場で表面化したものであることが少なくありません。</p>
+<h2>魅力的な答えと、その落とし穴</h2>
+<p>すぐに思いつくのは、工程全体をAIに任せることです。1つのAIモデルが業務要件を書き、基本設計を起こし、詳細設計を固め、コードを生成する。SAPの文脈であれば、RAP（ABAP RESTful Application Programming）のオブジェクトまで一気に作ることになります。</p>
+<p>一見すると理想的です。すべての文書が次の文書と整合し、要件とコードの直接的な矛盾もなくなります。</p>
+<p>しかし、内部整合性があることと、正しいことは同じではありません。ソフトウェアの要件は、新しい税法への対応や、顧客の購入手続きの迅速化といった、現場の文脈から生まれます。こうした文脈の多くは、関係者の頭の中に暗黙知として存在しています。AIがその文脈を無から生み出すことはできません。</p>
+<p>「新しい税制ルールに対応する」といった曖昧な目標を与えられると、AIは、もっともらしい前提を土台に、いかにも専門的で完成度の高い要件定義書を作り上げてしまいます。その結果生まれるのが、間違った課題に対する、バグのないソフトウェアです。ギャップや誤解は解消されたのではなく、上流工程で、自信に満ちた技術的な文章の下に埋もれただけなのです。</p>
+<p>私の考えはシンプルです。業務の意図を書く主役はあくまで人間が担い、AIは、ソフトウェアを生成する前に曖昧な考えを明確にさせる、ありのままを映す鏡の役割を担うべきです。</p>
+<h2>人間は黙って推測し、AIは推測できない</h2>
+<p>不完全な設計を人間の開発者とAIがそれぞれどう扱うかを比べると、違いがよくわかります。</p>
+<p>経験のある開発者は、基本設計にルールの抜けや曖昧な要件を見つけると、自身の経験を頼りに、黙ってそのギャップを埋めることがよくあります。その勘は当たることも多いのですが、外れた場合、その暗黙の推測は数週間後の結合テスト（SIT）やユーザー受入テスト（UAT）まで発覚しないことがあります。その段階での修正には、コストの高い手戻りが伴います。</p>
+<p>コードを生成するAIには人間のような業務経験がないため、ギャップを黙って埋めることができません。曖昧な点は書かれたとおりに厳密に実装するか、すぐに疑問として表に出すかのどちらかです。</p>
+<p>ここで見方を変えることをお勧めします。コード生成を試みることは、最も速い設計レビューの手段です。AIが未解決の疑問や未検証の前提を大量に挙げてきたとしても、それは失敗ではありません。コードが正式なテストに進むずっと前に、設計が不完全であることを警告しているのです。欠陥の発見は、遅く高コストな段階から、早く低コストな段階へと前倒しされます。</p>
+<h2>3つの要素からなる実践的なアプローチ</h2>
+<p>AIがすべての工程を完璧にこなす状態は、理想の到達点かもしれません。しかし、それを待つことはお勧めしません。以下のアプローチは、開発工程、つまりパイプラインのうち開発チームが実際にコントロールできる部分に根ざしており、どのチームでも取り入れることができます。</p>
+<p><strong>1. 生成可否ゲート。</strong> 詳細設計やコードを生成する前に、基本設計に生成可否チェックをかけ、「推測なしに、この設計からコードを生成できるか」という問いを1つだけ投げかけます。実践的なチェックリストとしては、次の7つの観点が考えられます。</p>
+<ul class="bul"><li>データモデル：エンティティ、キー、カーディナリティが漏れなく定義されている</li><li>項目レベルのルール：バリデーション、初期値、導出ロジックが規定されている</li><li>エラーパス：不正な入力時のルールが明示されている</li><li>権限：ロールと権限オブジェクトの対応が明確になっている</li><li>境界条件：上限値、0件時の扱い、想定データ量が記載されている</li><li>インターフェース仕様：外部システム連携の形式、項目、タイミングが定義されている</li><li>非機能要件（NFR）：性能や監査ログなどが規定されている</li></ul>
+<p>項目は自社の環境に合わせて調整してください。重要なルールは、このゲートの出力を疑問点リストのみとし、自動修正は行わないことです。設計責任者が回答し、その回答を正式な確認記録として残します。このゲートは新たな手続きではなく、既存のレビューの延長として位置づけるとよいでしょう。</p>
+<p><strong>2. 暗黙の前提を置かない。</strong> 生成中に解消されていない曖昧さに出合っても、生成AIに黙って推測させてはいけません。すべての推測を明示的な確認事項として記録し、コードと詳細設計の中にタグとして残します。確認事項は、たとえば毎日まとめてなど、チームに合った頻度で設計責任者に送ります。回答に基づいて基本設計を更新したうえで、該当オブジェクトを再生成します。これにより、基本設計が唯一の正本（Single Source of Truth）として保たれます。再生成は低コストですが、UATで見つかる手戻りはそうではありません。</p>
+<p><strong>3. テンプレートの改善。</strong> 1と2で挙がった疑問は、すべて基本設計テンプレートに何が足りないかを示すデータです。オブジェクトやプロジェクトをまたいで繰り返し出る疑問を類型化し、テンプレートに必須セクションを追加して、今後の設計書では最初からそれらの疑問に答えておくようにします。回を重ねるごとに、設計テンプレートはコード生成に何が必要かを「学習」していきます。AIが要件を書くのではなく、AIが完全な要件の構造を形づくるのです。</p>
+<p>これらと並行して、範囲を限定した取り組みとして、AIを使って要件から振る舞い駆動開発（BDD）の受入シナリオ（Given / When / Then）を起草し、設計に入る前に業務部門の関係者に確認してもらうことも検討に値します。</p>
+<h2>測るべきはAIではなくギャップ</h2>
+<p>関係者に仕事の進め方を変えてもらうことなく、上流の品質が本当に改善しているかを知るには、どうすればよいでしょうか。測るべきはギャップであり、AIモデルではありません。このアプローチからは、4つの有用な指標が大きな追加負担なく得られます。</p>
+<ul class="bul"><li><strong>生成時のオブジェクトあたりの前提数</strong>：テンプレートが改善されるにつれて減少すべき指標です。</li><li><strong>コード生成前に解決された割合</strong>：生成中ではなく生成可否ゲートで捉えた疑問の割合で、上昇すべき指標です。</li><li><strong>設計変更による再生成オブジェクト数</strong>：減少すべき指標です。数値が低いほど、当初の設計の完成度が高いことを示唆します。</li><li><strong>基本設計テンプレートのバージョン</strong>：変化すべき指標です。テンプレートが一度も変わらないなら、3つ目の要素は実践されていません。</li></ul>
+<p>これらの背景にあるのは、Barry Boehmのソフトウェア工学の経済性に関する研究で知られる、変更コストの考え方です。設計段階で要件の誤りを直すコストは、テストや本番稼働後に同じ誤りを直すコストよりはるかに小さく済みます。AIを問いかけ役として使うことで、欠陥の発見をライフサイクルの最も安価な時点へと前倒しできます。</p>
+<p>生成AIが上流の欠陥を生み出すのではありません。コード生成は、もともと存在していた欠陥を明らかにするのです。価値は、AIからの疑問を厄介ごとではなく有益なインプットとして受け止めることから生まれます。</p>
+<div class="takeaways">
+<h2>重要なポイント</h2>
+<ul class="bul"><li>「AIが書き手」の罠を避ける。AIによる一貫した文書作成は内部整合性を生む一方で、業務ニーズとの根本的なずれを覆い隠します。</li><li>AIを問いかけ役として扱う。人間の開発者による暗黙の回避策に頼るのではなく、コード生成を即時かつ低コストの設計レビュー手段として活用します。</li><li>3つの要素を取り入れる。疑問点リストのみを出力する生成可否ゲート、暗黙の前提に代わる明示的な確認事項、そして繰り返し出る疑問から改善されるテンプレートです。</li><li>AIではなく上流品質を測る。オブジェクトあたりの前提数、生成前の解決率、設計変更による再生成、テンプレートのバージョンの変化を追跡します。</li></ul>
+</div>
+  </article>
+  <aside class="facts"><dl>
+    <div><dt>トピック</dt><dd><ul class="pillars"><li>generative-ai</li><li>requirements-quality</li><li>basic-design</li><li>sap-delivery</li><li>software-engineering</li></ul></dd></div>
+    <div><dt>読了時間</dt><dd>約7分</dd></div>
+    <div><dt>English</dt><dd><a href="../../insights/ai-as-a-truth-mirror.html" lang="en" hreflang="en">Read in English</a></dd></div>
+  </dl><a class="btn" href="../../ja/index.html#insights">知見の一覧へ</a></aside>
+</div><div class="wrap"><nav class="pn" aria-label="その他の記事" lang="ja"><a class="prev" href="ending-the-infinite-ai-review-loop.html"><small>前の記事</small><b>無限AIレビューループを終わらせる：AIレビュアーは同僚ではなくATCとして扱う</b></a><a class="next" href="moving-the-cautious-middle-ai-adoption.html"><small>次の記事</small><b>慎重な中間層を動かす：AI活用は業務設計の問題である</b></a></nav></div></section>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Planning an AI programme in Japan or APAC?</h2>
+      <p>I'm always open to conversations about deploying AI in the enterprise, healthcare innovation, or building what comes next. Email or LinkedIn is the quickest way to reach me.</p>
+    </div>
+    <div class="box">
+      <small>Email</small>
+      <span class="addr">raj@innuir.com</span>
+      <div class="cta">
+        <a class="btn p" href="mailto:raj@innuir.com?subject=Hello%20Raj">Send an email</a>
+        <a class="btn s" href="https://www.linkedin.com/in/rajkumar-rajagobalan/">LinkedIn</a>
+        <button class="btn s" id="copy" type="button" style="background:none;cursor:pointer;font:600 15.5px Inter,sans-serif">Copy address</button>
+      </div>
+      <small>Singapore · Japan · English and 日本語</small>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rajkumar Rajagobalan</span>
+    <nav aria-label="Footer">
+      <a href="../../experience/index.html">Experience</a>
+      <a href="../../ventures/index.html">Ventures</a>
+      <a href="../../education/index.html">Education</a>
+      <a href="../../credentials.html">Credentials</a>
+      <a href="../../insights.html">Insights</a>
+      <a href="../../agents.html">Enterprise AI agents</a>
+      <a href="../../ai-fluency.html">AI fluency</a>
+      <a href="https://www.rajagobalan.com/diary">AI Leadership Diary</a>
+      <a href="https://www.linkedin.com/in/rajkumar-rajagobalan/">LinkedIn</a>
+      <a href="../../ja/index.html" lang="ja">日本語</a>
+    </nav>
+  </div>
+</footer>
+<script>
+{
+  const m = document.getElementById('menu'), n = document.getElementById('nav');
+  m.addEventListener('click', () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); });
+  n.addEventListener('click', e => { if (e.target.closest('a')) { n.classList.remove('open'); m.setAttribute('aria-expanded', false); } });
+  const c = document.getElementById('copy');
+  c.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('raj@innuir.com'); c.textContent = 'Copied'; }
+    catch (e) { c.textContent = 'raj@innuir.com'; }
+    setTimeout(() => { c.textContent = 'Copy address'; }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

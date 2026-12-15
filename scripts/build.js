@@ -348,12 +348,25 @@ ${prevNext(b, 'education', education, i, 'education')}
 }
 
 // ---------- insights ----------
+const articles = require('./articles.js')({ ROOT, page, phead, esc, write });
+const artCards = (lang, b) => articles.filter(a => lang === 'en' || a.ja).map(a => lang === 'en'
+  ? `<article class="card art-card"><span class="tag">Article · ${a.minEn} min</span><h3>${esc(a.title_en)}</h3><p>${esc(a.summary_en)}</p><a class="more" href="${b}insights/${a.slug}.html">Read the article</a></article>`
+  : `<article class="card art-card"><span class="tag">記事 · 約${a.minJa}分</span><h3>${esc(a.title_ja)}</h3><p>${esc(a.summary_ja)}</p><a class="more" href="${b}ja/insights/${a.slug}.html">記事を読む</a></article>`).join('\n');
 {
   const b = '';
   const cards = tools.map(t => `<article class="card"><span class="tag">${t[0]}</span><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p><a class="more" href="${t[3]}">${t[4]}</a></article>`).join('\n');
-  write('insights.html', page(b, 'insights.html', { title: 'Insights and tools · Rajkumar Rajagobalan', desc: 'A framework, a reference guide, a command center app and a leadership diary for enterprise AI transformation.', canon: '/insights' },
-    phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Tools and ideas I share', { sub: 'Practical material from real transformation programmes, free to use.', fig: ['4', 'tools: framework, guide, app and diary'] }) +
-    `\n<section><div class="wrap"><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">\n${cards}\n</div></div></section>`));
+  const grid = '<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">';
+  write('insights.html', page(b, 'insights.html', { title: 'Insights and tools · Rajkumar Rajagobalan', desc: 'Articles on running enterprise AI in delivery and operations, plus a framework, a reference guide, a command center app and a leadership diary.', canon: '/insights' },
+    phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Insights and tools I share', { sub: 'Lessons from real enterprise AI programmes, written up so other teams can use them. Every article is in English and Japanese.', fig: [String(articles.length), 'articles, plus four free tools'] }) +
+    `\n<section><div class="wrap"><div class="head"><h2>Articles</h2><p>Practical answers to problems I see teams hit when AI meets SAP delivery and operations.</p></div>${grid}\n${artCards('en', b)}\n</div></div></section>` +
+    `\n<section class="alt"><div class="wrap"><div class="head"><h2>Tools</h2><p>Practical material from real transformation programmes, free to use.</p></div>${grid}\n${cards}\n</div></div></section>`));
+  // short article list on both home pages
+  const homeList = (lang, b) => `<div class="arts">\n<h3>${lang === 'en' ? 'Latest articles' : '最新の記事'}</h3>\n<ul>${articles.filter(a => lang === 'en' || a.ja).map(a => `<li><a href="${b}${lang === 'en' ? '' : 'ja/'}insights/${a.slug}.html">${esc(lang === 'en' ? a.title_en : a.title_ja)}</a><span>${lang === 'en' ? a.minEn + ' min' : '約' + a.minJa + '分'}</span></li>`).join('')}</ul>\n${lang === 'en' ? '<a class="more" href="insights.html">All insights</a>' : ''}</div>`;
+  for (const [f, lang, b] of [['index.html', 'en', ''], ['ja/index.html', 'ja', '../']]) {
+    const fp = path.join(ROOT, f);
+    const s = fs.readFileSync(fp, 'utf8');
+    fs.writeFileSync(fp, s.replace(/<!-- articles:start -->[\s\S]*?<!-- articles:end -->/, `<!-- articles:start -->\n${homeList(lang, b)}\n    <!-- articles:end -->`));
+  }
 }
 
 require('./tools.js')({ page, phead, esc, write, LIVE, bullets });

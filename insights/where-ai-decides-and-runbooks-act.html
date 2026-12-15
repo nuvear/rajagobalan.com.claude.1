@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where AI Decides and Runbooks Act · Rajkumar Rajagobalan</title>
+<meta name="description" content="In SAP operations, the safest place to draw the line on AI autonomy is not by technology but by output: let AI own detection and diagnosis, and let only gated, deterministic runbooks change production.">
+<link rel="canonical" href="https://www.rajagobalan.com/en/insights/where-ai-decides-and-runbooks-act">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Where AI Decides and Runbooks Act · Rajkumar Rajagobalan">
+<meta property="og:description" content="In SAP operations, the safest place to draw the line on AI autonomy is not by technology but by output: let AI own detection and diagnosis, and let only gated, deterministic runbooks change production.">
+<meta property="og:image" content="https://www.rajagobalan.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Rajkumar Rajagobalan, home"><span class="mark" aria-hidden="true">RR</span>Rajkumar Rajagobalan <span class="badge">Stanford GSB alum</span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="../experience/index.html">Experience</a>
+      <a href="../ventures/index.html">Ventures</a>
+      <a href="../education/index.html">Education</a>
+      <a href="../credentials.html">Credentials</a>
+      <a href="../insights.html" aria-current="page">Insights</a>
+      <a class="lang" href="../ja/index.html" hreflang="ja" lang="ja">日本語</a>
+      <a class="btn p" href="#contact">Start a conversation</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="phead">
+  <svg class="gg" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M155 36h6l2 212h-10z"/><path d="M179 36h6l2 212h-10z"/><rect x="155" y="58" width="30" height="5"/><rect x="155" y="96" width="30" height="5"/><rect x="155" y="134" width="30" height="5"/><rect x="155" y="172" width="30" height="5"/><rect x="153" y="32" width="34" height="6"/><path d="M415 36h6l2 212h-10z"/><path d="M439 36h6l2 212h-10z"/><rect x="415" y="58" width="30" height="5"/><rect x="415" y="96" width="30" height="5"/><rect x="415" y="134" width="30" height="5"/><rect x="415" y="172" width="30" height="5"/><rect x="413" y="32" width="34" height="6"/><rect x="0" y="212" width="600" height="7"/><path d="M0 219h600v3H0z" opacity=".6"/></g><g fill="none" stroke="currentColor"><path d="M0 200.0 L6 191.1 L12 182.3 L18 173.8 L24 165.4 L30 157.3 L36 149.3 L42 141.6 L48 134.1 L54 126.8 L60 119.7 L66 112.9 L72 106.3 L78 99.9 L84 93.8 L90 87.9 L96 82.3 L102 76.9 L108 71.9 L114 67.1 L120 62.6 L126 58.4 L132 54.6 L138 51.1 L144 47.9 L150 45.2 L156 42.9 L162 41.2 L168 40.1 L174 49.6 L180 63.4 L186 76.5 L192 89.0 L198 100.7 L204 111.8 L210 122.3 L216 132.0 L222 141.1 L228 149.5 L234 157.3 L240 164.3 L246 170.7 L252 176.5 L258 181.5 L264 185.9 L270 189.6 L276 192.6 L282 195.0 L288 196.7 L294 197.7 L300 198.0 L306 197.7 L312 196.7 L318 195.0 L324 192.6 L330 189.6 L336 185.9 L342 181.5 L348 176.5 L354 170.7 L360 164.3 L366 157.3 L372 149.5 L378 141.1 L384 132.0 L390 122.3 L396 111.8 L402 100.7 L408 89.0 L414 76.5 L420 63.4 L426 49.6 L432 40.1 L438 41.2 L444 42.9 L450 45.2 L456 47.9 L462 51.1 L468 54.6 L474 58.4 L480 62.6 L486 67.1 L492 71.9 L498 76.9 L504 82.3 L510 87.9 L516 93.8 L522 99.9 L528 106.3 L534 112.9 L540 119.7 L546 126.8 L552 134.1 L558 141.6 L564 149.3 L570 157.3 L576 165.4 L582 173.8 L588 182.3 L594 191.1 L600 200.0" stroke-width="2.4"/><path d="M12 182.3V212M24 165.4V212M36 149.3V212M48 134.1V212M60 119.7V212M72 106.3V212M84 93.8V212M96 82.3V212M108 71.9V212M120 62.6V212M132 54.6V212M144 47.9V212M192 89.0V212M204 111.8V212M216 132.0V212M228 149.5V212M240 164.3V212M252 176.5V212M264 185.9V212M276 192.6V212M288 196.7V212M300 198.0V212M312 196.7V212M324 192.6V212M336 185.9V212M348 176.5V212M360 164.3V212M372 149.5V212M384 132.0V212M396 111.8V212M408 89.0V212M456 47.9V212M468 54.6V212M480 62.6V212M492 71.9V212M504 82.3V212M516 93.8V212M528 106.3V212M540 119.7V212M552 134.1V212M564 149.3V212M576 165.4V212M588 182.3V212" stroke-width=".8" opacity=".7"/><path d="M0 262h600M30 276h540M80 290h440" stroke-width="1" opacity=".45" stroke-dasharray="14 10"/></g></svg>
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../insights.html">Insights</a><span aria-hidden="true">/</span><span>Article</span></nav>
+      <h1>Where AI Decides and Runbooks Act</h1>
+      <p class="sub">In SAP operations, the safest place to draw the line on AI autonomy is not by technology but by output: let AI own detection and diagnosis, and let only gated, deterministic runbooks change production.</p>
+      <p class="meta">Insight · 5 min read</p>
+    </div>
+    <div></div>
+  </div>
+</div>
+<section><div class="wrap detail">
+  <article class="art">
+<p>In SAP operations, the safest place to draw the line on AI autonomy is not by technology but by output. Let AI own detection and diagnosis, and let only gated, deterministic runbooks change production.</p>
+<h2>The problem: two bad options</h2>
+<p>Many SAP operations teams are stuck between two positions. Vendors present end-to-end autonomy, where one AI agent watches the landscape, finds the root cause and fixes it. Risk and compliance functions often say the opposite: no AI near production. Neither holds up once you look at what can actually go wrong.</p>
+<h2>The asymmetry nobody should ignore</h2>
+<p>AI models are probabilistic. They learn patterns from data and make educated judgements, but they are never guaranteed to respond the same way twice. That makes them good at open-ended analysis, such as spotting that &quot;this behaviour looks abnormal&quot;.</p>
+<p>Core IT operations need the opposite property. A deterministic runbook is a reviewed, versioned and rehearsed procedure for a known failure. Given the same inputs, it runs the same steps every time, with no judgement at runtime.</p>
+<p>Now compare the cost of mistakes. If an AI misdiagnoses an anomaly, you typically lose a few minutes of an engineer's time. The output was information, and it can be caught before anything runs. If an AI executes the wrong recovery action on a live S/4HANA system, the output is a state change. That can mean corrupted transactional data, broken interfaces, or, in regulated industries such as pharmaceuticals, a validated system falling out of its CSV or GxP compliance state.</p>
+<p>Execution mistakes are heavy; diagnostic mistakes are light. So draw the line on what each step produces, not on which technology is used. Saying &quot;no AIOps&quot; throws away the cheap, high-value half of what AI can do.</p>
+<h2>Five steps, one gate</h2>
+<p>I recommend breaking incident handling into five steps and assigning each one by its output:</p>
+<ol><li><strong>Detect.</strong> AI owned. Dynamic thresholds, anomaly detection, grouping related alerts. Output: information.</li><li><strong>Diagnose.</strong> AI owned. Root cause analysis across system logs, Knowledge Base Articles and SAP Notes, ranking probable causes. Output: a recommendation.</li><li><strong>Select.</strong> AI proposes, a gate decides. The AI picks an approved runbook from the catalogue. Output: a selection.</li><li><strong>Execute.</strong> Runbook only. A validated operation flow runs in a tool such as SAP Automation Pilot or SAP Build Process Automation. It must be idempotent and have a proven rollback. Output: a state change.</li><li><strong>Verify.</strong> AI owned. Compare the post-run state with the expected baseline, summarise, or escalate. Output: information.</li></ol>
+<p>Only step 4 touches production, and only behind the gate.</p>
+<p>The gate is a rule-based tollbooth. Its critical design rule: it never reads model-written free text, only hard metrics and structured status fields straight from monitoring tools. As an illustration, a gate for a &quot;restart failed job chain&quot; runbook could check four things: the job monitoring API reports the job as FAILED; the same job has not been restarted within a recent time window; no change freeze or maintenance window is active; and the runbook version has been formally reviewed within your review period. Set the window and period to suit your landscape, for example 30 minutes and 90 days. If every check passes, the flow runs. If any fails, the gate stays shut, raises a ticket with the AI's diagnostic package attached, and waits for a person.</p>
+<h2>Three classes of action</h2>
+<p>Recovery actions differ in risk, so I suggest three classes based on reversibility and compliance impact.</p>
+<p><strong>Class A: reversible, bounded and rehearsed.</strong> Idempotent, no business data changed, proven rollback. These run fully automated through the gate. Examples: restarting a failed job chain, releasing a stuck qRFC queue, clearing temporary caches, scaling a BTP instance.</p>
+<p><strong>Class B: reversible but business-visible.</strong> These touch business records or interfaces, though a rollback exists. The AI gathers context and pre-fills the form, and an operator approves with one click. Examples: reprocessing AIF or IDoc error queues, re-running interface batches, restarting an application server. I expect this middle tier to deliver the biggest practical win. Full autonomy on interfaces creates regulatory friction; manual handling creates bottlenecks. A one-click approval flow should let a team clear stuck IDocs or AIF messages in minutes rather than hours.</p>
+<p><strong>Class C: irreversible or validated-state.</strong> Database changes, transports, environment restores, anything under CSV or GxP. Never auto-executed. The AI prepares the diagnostic package and an engineer does the work.</p>
+<p>Four rules keep this honest over time. Keep the runbook catalogue under change control, like code. Give the AI's service identity execution rights for Class A only, with no way to grant itself more. Verify every run, cap retries at a small number you choose (two or three, for example), and keep a global kill switch that drops everything back to &quot;recommendation only&quot;. Log AI inputs, gate decisions and runbook output, and track detection precision, the share of issues closed at Class A, and mean time to recovery.</p>
+<h2>Autonomy is earned, not granted</h2>
+<p>No runbook should start with unattended rights. Every new procedure, including one an AI agent suggests, enters the catalogue at Class C. It moves to B once it is an operation flow, rehearsed in test, with a proven rollback and a gate definition. It moves to A after a number of consecutive supervised runs that you define, with no rollbacks, clean verification every time, and sign-off from the system owner. It drops back to B automatically after a single rollback, a single failed verification, or when its review period lapses.</p>
+<h2>Where to start</h2>
+<p>I recommend proving one live Class A loop before scaling anything:</p>
+<ol><li>Pick a noisy, well-understood alert, such as a recurring stuck qRFC queue or job failure.</li><li>Build the operation flow in SAP Cloud ALM with gate criteria, post-run checks and attempt limits.</li><li>Run it supervised, logging every AI recommendation and gate decision.</li><li>After enough clean runs, promote it to Class A and measure precision, MTTR and Class A closure share.</li></ol>
+<p>One working loop builds more trust with risk and compliance teams than any architecture slide.</p>
+<div class="takeaways">
+<h2>Key takeaways</h2>
+<ul class="bul"><li>Draw the line by output. AI owns information and recommendations; only deterministic runbooks behind rule-based gates change production.</li><li>Gates read hard metrics and structured statuses, never AI free text.</li><li>Classify actions by risk: unattended automation for reversible Class A, one-click approval for business-visible Class B, manual work for regulated Class C.</li><li>Runbooks start at Class C and earn autonomy through documented clean runs, with automatic demotion when something goes wrong or reviews lapse.</li><li>Prove one live Class A loop before scaling.</li></ul>
+</div>
+  </article>
+  <aside class="facts"><dl>
+    <div><dt>Topics</dt><dd><ul class="pillars"><li>AIOps</li><li>SAP operations</li><li>SAP Cloud ALM</li><li>runbook automation</li><li>AI governance</li></ul></dd></div>
+    <div><dt>Reading time</dt><dd>5 minutes</dd></div>
+    <div><dt>Also in</dt><dd><a href="../ja/insights/where-ai-decides-and-runbooks-act.html" lang="ja" hreflang="ja">日本語で読む</a></dd></div>
+  </dl><a class="btn" href="../insights.html">All insights</a></aside>
+</div><div class="wrap"><nav class="pn" aria-label="More insights"><a class="prev" href="moving-the-cautious-middle-ai-adoption.html"><small>Previous</small><b>Moving the Cautious Middle: Why AI Adoption Is a Work Design Problem</b></a></nav></div></section>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Planning an AI programme in Japan or APAC?</h2>
+      <p>I'm always open to conversations about deploying AI in the enterprise, healthcare innovation, or building what comes next. Email or LinkedIn is the quickest way to reach me.</p>
+    </div>
+    <div class="box">
+      <small>Email</small>
+      <span class="addr">raj@innuir.com</span>
+      <div class="cta">
+        <a class="btn p" href="mailto:raj@innuir.com?subject=Hello%20Raj">Send an email</a>
+        <a class="btn s" href="https://www.linkedin.com/in/rajkumar-rajagobalan/">LinkedIn</a>
+        <button class="btn s" id="copy" type="button" style="background:none;cursor:pointer;font:600 15.5px Inter,sans-serif">Copy address</button>
+      </div>
+      <small>Singapore · Japan · English and 日本語</small>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rajkumar Rajagobalan</span>
+    <nav aria-label="Footer">
+      <a href="../experience/index.html">Experience</a>
+      <a href="../ventures/index.html">Ventures</a>
+      <a href="../education/index.html">Education</a>
+      <a href="../credentials.html">Credentials</a>
+      <a href="../insights.html">Insights</a>
+      <a href="../agents.html">Enterprise AI agents</a>
+      <a href="../ai-fluency.html">AI fluency</a>
+      <a href="https://www.rajagobalan.com/diary">AI Leadership Diary</a>
+      <a href="https://www.linkedin.com/in/rajkumar-rajagobalan/">LinkedIn</a>
+      <a href="../ja/index.html" lang="ja">日本語</a>
+    </nav>
+  </div>
+</footer>
+<script>
+{
+  const m = document.getElementById('menu'), n = document.getElementById('nav');
+  m.addEventListener('click', () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); });
+  n.addEventListener('click', e => { if (e.target.closest('a')) { n.classList.remove('open'); m.setAttribute('aria-expanded', false); } });
+  const c = document.getElementById('copy');
+  c.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('raj@innuir.com'); c.textContent = 'Copied'; }
+    catch (e) { c.textContent = 'raj@innuir.com'; }
+    setTimeout(() => { c.textContent = 'Copy address'; }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

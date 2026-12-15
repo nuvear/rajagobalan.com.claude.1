@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI as a Truth Mirror: Using Code Generation to Expose Upstream Design Gaps · Rajkumar Rajagobalan</title>
+<meta name="description" content="The biggest value of generative AI in delivery may not be faster code, but its refusal to make unwritten assumptions. Here is how I recommend turning code generation into the fastest design review you have.">
+<link rel="canonical" href="https://www.rajagobalan.com/en/insights/ai-as-a-truth-mirror">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI as a Truth Mirror: Using Code Generation to Expose Upstream Design Gaps · Rajkumar Rajagobalan">
+<meta property="og:description" content="The biggest value of generative AI in delivery may not be faster code, but its refusal to make unwritten assumptions. Here is how I recommend turning code generation into the fastest design review you have.">
+<meta property="og:image" content="https://www.rajagobalan.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Rajkumar Rajagobalan, home"><span class="mark" aria-hidden="true">RR</span>Rajkumar Rajagobalan <span class="badge">Stanford GSB alum</span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="../experience/index.html">Experience</a>
+      <a href="../ventures/index.html">Ventures</a>
+      <a href="../education/index.html">Education</a>
+      <a href="../credentials.html">Credentials</a>
+      <a href="../insights.html" aria-current="page">Insights</a>
+      <a class="lang" href="../ja/index.html" hreflang="ja" lang="ja">日本語</a>
+      <a class="btn p" href="#contact">Start a conversation</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="phead">
+  <svg class="gg" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M155 36h6l2 212h-10z"/><path d="M179 36h6l2 212h-10z"/><rect x="155" y="58" width="30" height="5"/><rect x="155" y="96" width="30" height="5"/><rect x="155" y="134" width="30" height="5"/><rect x="155" y="172" width="30" height="5"/><rect x="153" y="32" width="34" height="6"/><path d="M415 36h6l2 212h-10z"/><path d="M439 36h6l2 212h-10z"/><rect x="415" y="58" width="30" height="5"/><rect x="415" y="96" width="30" height="5"/><rect x="415" y="134" width="30" height="5"/><rect x="415" y="172" width="30" height="5"/><rect x="413" y="32" width="34" height="6"/><rect x="0" y="212" width="600" height="7"/><path d="M0 219h600v3H0z" opacity=".6"/></g><g fill="none" stroke="currentColor"><path d="M0 200.0 L6 191.1 L12 182.3 L18 173.8 L24 165.4 L30 157.3 L36 149.3 L42 141.6 L48 134.1 L54 126.8 L60 119.7 L66 112.9 L72 106.3 L78 99.9 L84 93.8 L90 87.9 L96 82.3 L102 76.9 L108 71.9 L114 67.1 L120 62.6 L126 58.4 L132 54.6 L138 51.1 L144 47.9 L150 45.2 L156 42.9 L162 41.2 L168 40.1 L174 49.6 L180 63.4 L186 76.5 L192 89.0 L198 100.7 L204 111.8 L210 122.3 L216 132.0 L222 141.1 L228 149.5 L234 157.3 L240 164.3 L246 170.7 L252 176.5 L258 181.5 L264 185.9 L270 189.6 L276 192.6 L282 195.0 L288 196.7 L294 197.7 L300 198.0 L306 197.7 L312 196.7 L318 195.0 L324 192.6 L330 189.6 L336 185.9 L342 181.5 L348 176.5 L354 170.7 L360 164.3 L366 157.3 L372 149.5 L378 141.1 L384 132.0 L390 122.3 L396 111.8 L402 100.7 L408 89.0 L414 76.5 L420 63.4 L426 49.6 L432 40.1 L438 41.2 L444 42.9 L450 45.2 L456 47.9 L462 51.1 L468 54.6 L474 58.4 L480 62.6 L486 67.1 L492 71.9 L498 76.9 L504 82.3 L510 87.9 L516 93.8 L522 99.9 L528 106.3 L534 112.9 L540 119.7 L546 126.8 L552 134.1 L558 141.6 L564 149.3 L570 157.3 L576 165.4 L582 173.8 L588 182.3 L594 191.1 L600 200.0" stroke-width="2.4"/><path d="M12 182.3V212M24 165.4V212M36 149.3V212M48 134.1V212M60 119.7V212M72 106.3V212M84 93.8V212M96 82.3V212M108 71.9V212M120 62.6V212M132 54.6V212M144 47.9V212M192 89.0V212M204 111.8V212M216 132.0V212M228 149.5V212M240 164.3V212M252 176.5V212M264 185.9V212M276 192.6V212M288 196.7V212M300 198.0V212M312 196.7V212M324 192.6V212M336 185.9V212M348 176.5V212M360 164.3V212M372 149.5V212M384 132.0V212M396 111.8V212M408 89.0V212M456 47.9V212M468 54.6V212M480 62.6V212M492 71.9V212M504 82.3V212M516 93.8V212M528 106.3V212M540 119.7V212M552 134.1V212M564 149.3V212M576 165.4V212M588 182.3V212" stroke-width=".8" opacity=".7"/><path d="M0 262h600M30 276h540M80 290h440" stroke-width="1" opacity=".45" stroke-dasharray="14 10"/></g></svg>
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../insights.html">Insights</a><span aria-hidden="true">/</span><span>Article</span></nav>
+      <h1>AI as a Truth Mirror: Using Code Generation to Expose Upstream Design Gaps</h1>
+      <p class="sub">The biggest value of generative AI in delivery may not be faster code, but its refusal to make unwritten assumptions. Here is how I recommend turning code generation into the fastest design review you have.</p>
+      <p class="meta">Insight · 5 min read</p>
+    </div>
+    <div></div>
+  </div>
+</div>
+<section><div class="wrap detail">
+  <article class="art">
+<p>Most design documents are less complete than they look. Rules are left vague, edge cases are missing, and expectations stay unwritten because the people involved &quot;just know&quot; them. These gaps usually stay hidden until testing, when they are expensive to fix.</p>
+<p>Code generation changes that. When AI generates code from a basic design, it acts like a high-contrast spotlight on exactly these gaps. What looks like an AI error is very often an upstream defect surfacing in real time.</p>
+<h2>The tempting answer, and why it backfires</h2>
+<p>The obvious response is to let AI handle the whole chain: requirements, basic design, detailed design and code, all from one model. In an SAP context, that might mean going all the way to RAP (ABAP RESTful Application Programming) objects.</p>
+<p>On paper this looks ideal. Every document lines up with the next. There are no contradictions between requirements and code.</p>
+<p>The problem is that internal consistency is not the same as being right. Requirements start in human context: complying with a new tax rule, speeding up a customer checkout, handling an exception the business has always dealt with by hand. Most of that context lives as tacit knowledge in people's heads. AI cannot invent it.</p>
+<p>Give an AI author a vague goal like &quot;comply with the new tax rule&quot; and it will produce polished, professional-sounding requirements built on plausible assumptions. You end up with bug-free software for the wrong problem. The gaps have not gone away. They are buried upstream under confident technical prose, where they are harder to find.</p>
+<p>So my position is simple. Humans stay the authors of business intent. AI's job is to be a candid mirror that forces vague thinking into clarity before any software is generated.</p>
+<h2>Human developers guess quietly. AI cannot.</h2>
+<p>When an experienced developer hits a missing rule in the basic design, they tend to fill the gap from experience, often without telling anyone. Their instinct is frequently right. When it is wrong, the problem may not surface until system integration testing or user acceptance testing, weeks later. Fixing it then means expensive rework.</p>
+<p>A code generator does not have that domain experience, so it cannot fill gaps silently. It either implements the ambiguity exactly as written, or it surfaces the confusion straight away.</p>
+<p>That is the shift in perspective I recommend. Attempting to generate code is the fastest design review available. If the AI comes back with a pile of open questions and unverified assumptions, it is not failing. It is telling you the design is incomplete, long before code reaches formal testing. Discovery moves from late and expensive to early and cheap.</p>
+<h2>A practical approach in three parts</h2>
+<p>AI working well across every phase may be the ideal end state. I do not recommend waiting for it. The approach below sits in the development phase, the part of the pipeline a delivery team actually controls, and any team can adopt it.</p>
+<p><strong>1. A generation-readiness gate.</strong> Before generating detailed design or code, run the basic design through a readiness check that asks one question: can code be generated from this without guessing? A practical checklist covers seven areas:</p>
+<ul class="bul"><li>Data model: entities, keys and cardinality fully defined</li><li>Field-level rules: validations, defaults and derivations specified</li><li>Error paths: explicit rules for incorrect inputs</li><li>Authorization: roles and object permissions mapped</li><li>Boundaries: limits, empty states and expected volumes noted</li><li>Interface contracts: formats, fields and timing for external systems defined</li><li>Non-functional requirements: performance, audit logging and similar specified</li></ul>
+<p>Adapt the list to your own landscape. The key rule is that the gate outputs a question list, never automatic edits. The design owner answers, and the answers are recorded as a formal clarification. Treat this as an extension of the reviews you already do, not a new bureaucratic step.</p>
+<p><strong>2. No silent assumptions.</strong> If the generator meets an unresolved ambiguity, it should not guess quietly. Every assumption becomes an explicit confirmation item, tagged in the code and the detailed design. Send these items to the design owner on a regular cadence that suits your team, for example in a daily batch. Write the answer back into the basic design, which stays the single source of truth, and regenerate the affected object. Regeneration is cheap. Rework found in UAT is not.</p>
+<p><strong>3. Improve the template.</strong> Every question raised by the first two parts is data about what your basic design template fails to ask. Group the recurring questions across objects and projects, then add mandatory sections to the template so future designs answer them upfront. Over time the template learns what generation needs. AI does not write the requirements, but it shapes the structure of a complete one.</p>
+<p>Alongside these, one bounded practice is worth considering: use AI to draft behaviour-driven acceptance scenarios (Given / When / Then) from the requirements, and have business stakeholders validate them before design starts.</p>
+<h2>Measure the gap, not the model</h2>
+<p>To know whether upstream quality is improving, measure the gap. This approach produces four useful signals with little extra effort:</p>
+<ul class="bul"><li><strong>Assumptions per object at generation</strong> should fall as the template improves.</li><li><strong>Share of questions resolved before code generation</strong>, caught by the gate rather than during generation, should rise.</li><li><strong>Objects regenerated because of design changes</strong> should fall. Lower numbers suggest cleaner initial designs.</li><li><strong>Basic design template version</strong> should move. If the template never changes, the third part is not happening.</li></ul>
+<p>The reasoning behind all of this is the well-known cost-of-change principle associated with Barry Boehm's work on software engineering economics: a requirement error fixed during design costs far less than the same error fixed in testing or production. Using AI as an interrogator pushes discovery to the cheapest point in the lifecycle.</p>
+<p>Generative AI does not create upstream defects. Code generation exposes defects that were always there. The value comes from treating those questions as useful input rather than a nuisance.</p>
+<div class="takeaways">
+<h2>Key takeaways</h2>
+<ul class="bul"><li>Avoid the AI author trap. Letting AI write the whole document chain creates internal consistency but hides misalignment with real business needs.</li><li>Treat AI as an interrogator. Code generation is an immediate, low-cost design review.</li><li>Put three parts in place: a readiness gate that outputs questions only, explicit confirmation items instead of silent assumptions, and a template that improves from recurring questions.</li><li>Measure upstream quality, not the AI: assumptions per object, pre-generation resolution rate, design-driven regeneration, and template versions.</li></ul>
+</div>
+  </article>
+  <aside class="facts"><dl>
+    <div><dt>Topics</dt><dd><ul class="pillars"><li>generative-ai</li><li>requirements-quality</li><li>basic-design</li><li>sap-delivery</li><li>software-engineering</li></ul></dd></div>
+    <div><dt>Reading time</dt><dd>5 minutes</dd></div>
+    <div><dt>Also in</dt><dd><a href="../ja/insights/ai-as-a-truth-mirror.html" lang="ja" hreflang="ja">日本語で読む</a></dd></div>
+  </dl><a class="btn" href="../insights.html">All insights</a></aside>
+</div><div class="wrap"><nav class="pn" aria-label="More insights"><a class="prev" href="ending-the-infinite-ai-review-loop.html"><small>Previous</small><b>Ending the Infinite AI Review Loop: Treat Your AI Reviewer Like ATC, Not a Colleague</b></a><a class="next" href="moving-the-cautious-middle-ai-adoption.html"><small>Next</small><b>Moving the Cautious Middle: Why AI Adoption Is a Work Design Problem</b></a></nav></div></section>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Planning an AI programme in Japan or APAC?</h2>
+      <p>I'm always open to conversations about deploying AI in the enterprise, healthcare innovation, or building what comes next. Email or LinkedIn is the quickest way to reach me.</p>
+    </div>
+    <div class="box">
+      <small>Email</small>
+      <span class="addr">raj@innuir.com</span>
+      <div class="cta">
+        <a class="btn p" href="mailto:raj@innuir.com?subject=Hello%20Raj">Send an email</a>
+        <a class="btn s" href="https://www.linkedin.com/in/rajkumar-rajagobalan/">LinkedIn</a>
+        <button class="btn s" id="copy" type="button" style="background:none;cursor:pointer;font:600 15.5px Inter,sans-serif">Copy address</button>
+      </div>
+      <small>Singapore · Japan · English and 日本語</small>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rajkumar Rajagobalan</span>
+    <nav aria-label="Footer">
+      <a href="../experience/index.html">Experience</a>
+      <a href="../ventures/index.html">Ventures</a>
+      <a href="../education/index.html">Education</a>
+      <a href="../credentials.html">Credentials</a>
+      <a href="../insights.html">Insights</a>
+      <a href="../agents.html">Enterprise AI agents</a>
+      <a href="../ai-fluency.html">AI fluency</a>
+      <a href="https://www.rajagobalan.com/diary">AI Leadership Diary</a>
+      <a href="https://www.linkedin.com/in/rajkumar-rajagobalan/">LinkedIn</a>
+      <a href="../ja/index.html" lang="ja">日本語</a>
+    </nav>
+  </div>
+</footer>
+<script>
+{
+  const m = document.getElementById('menu'), n = document.getElementById('nav');
+  m.addEventListener('click', () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); });
+  n.addEventListener('click', e => { if (e.target.closest('a')) { n.classList.remove('open'); m.setAttribute('aria-expanded', false); } });
+  const c = document.getElementById('copy');
+  c.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('raj@innuir.com'); c.textContent = 'Copied'; }
+    catch (e) { c.textContent = 'raj@innuir.com'; }
+    setTimeout(() => { c.textContent = 'Copy address'; }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
