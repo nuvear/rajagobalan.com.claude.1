@@ -307,3 +307,11 @@ a.card{text-decoration:none;color:inherit}a.card:hover{border-color:var(--red)}
 .tall .mbars{height:300px}
 .score .mbars small{white-space:nowrap}
 .st{white-space:nowrap}
+.tbd{color:var(--mute);font-style:italic}
+.runbar{display:grid;gap:8px 4px;align-items:end;margin-top:4px}
+.rb{background:var(--red);color:#fff;border-radius:10px;padding:12px 14px;font-size:15px;grid-row:1}
+.rb b{font-weight:700}
+.runbar small{grid-row:2;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:6px}
+.s-in-build{--c:color-mix(in srgb,var(--red) 45%,var(--bg))}.s-built{--c:color-mix(in srgb,var(--red) 75%,var(--bg))}
+.st.s-in-build{background:color-mix(in srgb,var(--red) 14%,var(--bg));color:var(--red)}
+.st.s-built{background:color-mix(in srgb,var(--red) 70%,var(--bg));color:#fff}
