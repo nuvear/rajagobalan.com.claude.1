@@ -127,7 +127,7 @@ const certs = [
 const tools = [
   ['Framework', 'Enterprise AI Transformation Framework', 'An interactive model to assess maturity, align priorities and move transformation into execution.', 'tools/framework.html', 'Open the framework'],
   ['Guide', 'Enterprise AI Reference Guide', 'Architecture, deployment and governance guidance for running AI solutions at scale.', 'tools/reference-guide.html', 'Read the guide'],
-  ['App', 'AI Transformation Command Center', 'A dashboard for simulating, tracking and monitoring initiatives, risk and governance.', 'tools/command-center.html', 'See the app'],
+  ['App', 'AI Transformation Command Center', 'Now live as Atlas: portfolios, six-pillar readiness, value realisation and governance for an enterprise AI transformation.', 'tools/command-center.html', 'See the app'],
   ['Reflection', 'AI Leadership Diary', 'A twelve-week space to reflect on AI, decisions and leadership, from economic discipline to leadership legacy.', 'tools/diary.html', 'Open the diary'],
 ];
 

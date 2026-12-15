@@ -156,7 +156,9 @@ module.exports = function ({ page, phead, esc, write, LIVE, bullets }) {
 </section>`));
 
   // ---------- Command Center ----------
-  const caps = [['Executive dashboard', 'Real-time visibility into portfolio health, ROI projections, maturity scores and project status.'], ['Discovery engine', 'Generate prioritised AI use cases with estimated ROI from industry context and business challenges.'], ['Portfolio manager', 'Impact-versus-feasibility views to balance risk, investment and strategic value.'], ['Maturity assessment', 'Structured scoring across strategy, data, technology, people and governance.'], ['ROI simulator', 'Cost savings, revenue uplift, payback period and scenario comparison.'], ['Architecture generator', 'ML and AI blueprints tailored to use case, deployment style and constraints.'], ['Wardley mapping', 'Build-versus-buy decisions based on component maturity and commoditisation.'], ['Roadmap generator', 'Phased 12–24 month plans with milestones, dependencies and resources.']];
+  const ATLAS = 'https://atlas.rajagobalan.com/';
+  // modules as shown in the live Atlas app (checked 15 Dec 2026)
+  const caps = [['Executive dashboard', 'Portfolio health score, active initiatives, value realisation and the governance inbox in one view.'], ['Transformation Office', 'Portfolios and a project register, with Scale, Soft Halt and Stop decisions for each initiative.'], ['Benefits register', 'Baseline and target values per project, for board-defensible value realisation.'], ['Governance inbox', 'Risks, decisions and review-before-accept proposals waiting for a ruling.'], ['Six Pillars readiness', 'The 37 foundation capabilities of the framework, tracked across its six pillars.'], ['Maturity model and playbook', 'Where the organisation sits on the five-stage maturity path, with playbook framing for the next step.'], ['AI Coach and knowledge base', 'An AI coach to ask about the transformation, backed by a knowledge base and the reference material.'], ['12-week program and CEO scenarios', 'The weekly leadership programme, plus a briefing library of 14 board scenarios and 26 talking points.']];
   const projects = [['Customer Service Automation', 'Active', 120000, 240], ['Predictive Demand Supply Chain', 'Planning', 250000, 310], ['Personalized Product Recommendation', 'Active', 85000, 190], ['AI Contract Security Review', 'Completed', 60000, 280]];
   const uses = {
     Healthcare: [['Predictive Patient Readmission Prevention', 'High', 'Medium', 240], ['AI-Powered Medical Coding Automation', 'High', 'High', 310], ['Clinical Trial Cohort Optimization', 'Medium', 'Low', 180]],
@@ -166,10 +168,13 @@ module.exports = function ({ page, phead, esc, write, LIVE, bullets }) {
   };
   const money = n => '$' + n.toLocaleString('en-US');
   write('tools/command-center.html', page(b, 'insights.html', { title: 'AI Transformation Command Center · Rajkumar Rajagobalan', desc: 'An operational dashboard to simulate, track and monitor enterprise AI initiatives, maturity, ROI and governance.', canon: '/apps/ai-transformation-command-center' },
-    phead(b, crumbs('Command Center'), 'AI Transformation Command Center', { sub: 'The operating system for enterprise AI strategy: one place to move a transformation portfolio from discovery to deployment.', meta: ['Application', 'Interactive demo below'], fig: ['8', 'capabilities, from discovery to roadmap'] }) + `
+    phead(b, crumbs('Command Center'), 'AI Transformation Command Center', { sub: 'Now live as Atlas, the enterprise AI transformation operating system: one place for vision, portfolios, projects, the six pillars, evidence and value realisation.', meta: ['Application', 'Live at atlas.rajagobalan.com'], fig: ['8', 'modules in the live app'] }) + `
+<section class="launch">
+  <div class="wrap"><div class="launchbar"><div><b>Atlas is live</b><span>The full app at atlas.rajagobalan.com opens in a new tab.</span></div><a class="btn p" href="${ATLAS}" target="_blank" rel="noopener">Open Atlas</a></div></div>
+</section>
 <section>
   <div class="wrap">
-    <div class="head"><h2>Try the demo</h2><p>Sample data for a mid-size enterprise. Change the inputs to see maturity and ROI update.</p></div>
+    <div class="head"><h2>Quick demo</h2><p>A taste of the ideas on sample data for a mid-size enterprise. The full experience is in Atlas.</p></div>
     <div class="tabs" role="tablist" aria-label="Demo views">
       <button role="tab" aria-selected="true" aria-controls="v-portfolio" id="t-portfolio">Portfolio</button>
       <button role="tab" aria-selected="false" aria-controls="v-maturity" id="t-maturity">Maturity</button>
@@ -209,9 +214,10 @@ module.exports = function ({ page, phead, esc, write, LIVE, bullets }) {
 </section>
 <section class="alt">
   <div class="wrap">
-    <div class="head"><h2>Core capabilities</h2><p>The full application covers the whole path from opportunity to roadmap.</p></div>
+    <div class="head"><h2>What's inside Atlas</h2><p>The live app runs the whole transformation, from portfolio to board reporting.</p></div>
     <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${caps.map(c => `<article class="card"><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join('')}</div>
-    <p class="note" style="margin-top:24px">The full app runs as a separate service (Next.js front end, FastAPI back end) and is launched from the live site. Related: <a href="framework.html" style="color:var(--red)">Framework</a> and <a href="reference-guide.html" style="color:var(--red)">Reference Guide</a>.</p>
+    <p style="margin-top:28px"><a class="btn p" href="${ATLAS}" target="_blank" rel="noopener">Open Atlas</a></p>
+    <p class="note" style="margin-top:20px">Related: <a href="framework.html" style="color:var(--red)">Framework</a> and <a href="reference-guide.html" style="color:var(--red)">Reference Guide</a>.</p>
   </div>
 </section>`,
     `<script>

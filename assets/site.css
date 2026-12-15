@@ -391,3 +391,7 @@ header nav a{white-space:nowrap}
 .afoot .pillars li{font-size:14px;padding:5px 12px}
 @media(max-width:900px){.sdoc{grid-template-columns:minmax(0,1fr)}.srail{position:static;max-height:none;border-left:0;border-top:1px solid var(--line);padding:24px 0 0}}
 header .brand{flex-shrink:0}
+.launch{padding:28px 0 0}
+.launchbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;border:1.5px solid var(--red);border-radius:16px;padding:18px 22px}
+.launchbar b{display:block;font:700 18px "Inter Tight",sans-serif}
+.launchbar span{color:var(--mute);font-size:15px}
