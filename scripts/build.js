@@ -158,18 +158,34 @@ function head(b, { title, desc, canon }) {
 }
 
 function header(b, current) {
-  const links = NAV.map(([h, t]) => `      <a href="${b}${h}"${h === current ? ' aria-current="page"' : ''}>${t}</a>`).join('\n');
+  // Credentials sits under Education in the top bar (still in the footer)
+  const cur = current === 'credentials.html' ? 'education/index.html' : current;
+  const links = NAV.filter(([h]) => h !== 'credentials.html' && h !== 'insights.html').map(([h, t]) => `      <a href="${b}${h}"${h === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('\n');
+  const onIns = current === 'insights.html';
   return `<header>
   <div class="wrap">
     <a class="brand" href="${b}index.html" aria-label="Rajkumar Rajagobalan, home"><span class="mark" aria-hidden="true">RR</span>Rajkumar Rajagobalan <span class="badge">Stanford GSB alum</span></a>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
 ${links}
+      ${navDropdowns('en', b, onIns)}
       <a class="lang" href="${b}ja/index.html" hreflang="ja" lang="ja">日本語</a>
       <a class="btn p" href="#contact">Start a conversation</a>
     </nav>
   </div>
 </header>`;
+}
+
+// Insights and Tools dropdowns, shared by generated pages and both home pages
+function navDropdowns(lang, b, onIns = false) {
+  const en = lang === 'en';
+  const list = ART.arts.filter(a => en || a.ja);
+  const art = list.map(a => `<a href="${b}${en ? '' : 'ja/'}insights/${a.slug}.html"><b>${esc(en ? a.title_en.split(':')[0] : a.title_ja.split('：')[0])}</b><small>${esc(en ? a.section_en : a.section_ja)}</small></a>`).join('');
+  const tl = tools.map(t => `<a href="${b}${t[3]}"><b>${esc(t[1])}</b><small>${esc(t[0])}</small></a>`).join('');
+  const insHref = en ? `${b}insights.html` : `${b}ja/index.html#insights`;
+  const toolHref = en ? `${b}insights.html#tools` : `${b}ja/index.html#insights`;
+  return `<div class="dd"><a class="ddt" href="${insHref}"${onIns ? ' aria-current="page"' : ''}>${en ? 'Insights' : '知見'}</a><div class="ddm">${art}<a class="ddall" href="${insHref}">${en ? 'All insights' : '知見の一覧へ'}</a></div></div>
+      <div class="dd"><a class="ddt" href="${toolHref}">${en ? 'Tools' : 'ツール'}</a><div class="ddm">${tl}</div></div>`;
 }
 
 function footer(b, extra = '') {
@@ -258,6 +274,8 @@ function prevNext(b, dir, list, i, label) {
 const facts = rows => `<aside class="facts"><dl>${rows.filter(r => r[1]).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></aside>`;
 const bullets = pts => pts.length ? `<ul class="bul">${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
 const chips = s => `<div><dt style="font-size:14px;color:var(--mute);margin-bottom:8px">Skills</dt><ul class="pillars">${s.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+
+const ART = require('./articles.js')({ ROOT, page, phead, esc, write, tools });
 
 // ---------- experience ----------
 {
@@ -348,24 +366,31 @@ ${prevNext(b, 'education', education, i, 'education')}
 }
 
 // ---------- insights ----------
-const articles = require('./articles.js')({ ROOT, page, phead, esc, write });
-const artCards = (lang, b) => articles.filter(a => lang === 'en' || a.ja).map(a => lang === 'en'
-  ? `<article class="card art-card"><span class="tag">Article · ${a.minEn} min</span><h3>${esc(a.title_en)}</h3><p>${esc(a.summary_en)}</p><a class="more" href="${b}insights/${a.slug}.html">Read the article</a></article>`
-  : `<article class="card art-card"><span class="tag">記事 · 約${a.minJa}分</span><h3>${esc(a.title_ja)}</h3><p>${esc(a.summary_ja)}</p><a class="more" href="${b}ja/insights/${a.slug}.html">記事を読む</a></article>`).join('\n');
+ART.build();
+const articles = ART.arts;
 {
   const b = '';
+  const grid = '<div class="grid3 g2">';
+  const card = a => `<article class="card art-card"><span class="tag">${esc(a.section_en)} · ${a.minEn} min</span><h3>${esc(a.title_en)}</h3><p>${esc(a.summary_en)}</p><a class="more" href="insights/${a.slug}.html">Read the article</a></article>`;
   const cards = tools.map(t => `<article class="card"><span class="tag">${t[0]}</span><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p><a class="more" href="${t[3]}">${t[4]}</a></article>`).join('\n');
-  const grid = '<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">';
   write('insights.html', page(b, 'insights.html', { title: 'Insights and tools · Rajkumar Rajagobalan', desc: 'Articles on running enterprise AI in delivery and operations, plus a framework, a reference guide, a command center app and a leadership diary.', canon: '/insights' },
     phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Insights and tools I share', { sub: 'Lessons from real enterprise AI programmes, written up so other teams can use them. Every article is in English and Japanese.', fig: [String(articles.length), 'articles, plus four free tools'] }) +
-    `\n<section><div class="wrap"><div class="head"><h2>Articles</h2><p>Practical answers to problems I see teams hit when AI meets SAP delivery and operations.</p></div>${grid}\n${artCards('en', b)}\n</div></div></section>` +
-    `\n<section class="alt"><div class="wrap"><div class="head"><h2>Tools</h2><p>Practical material from real transformation programmes, free to use.</p></div>${grid}\n${cards}\n</div></div></section>`));
-  // short article list on both home pages
+    `\n<section><div class="wrap sdoc"><div class="smain">
+<div class="head"><h2 id="articles">Articles</h2><p>Practical answers to problems I see teams hit when AI meets SAP delivery and operations.</p></div>
+${grid}\n${articles.map(card).join('\n')}\n</div>
+<div class="head" style="margin-top:64px"><h2 id="tools">Tools</h2><p>Practical material from real transformation programmes, free to use.</p></div>
+${grid}\n${cards}\n</div>
+</div>
+${ART.rail('en', b, '')}
+</div></section>`));
+  // short article list and nav dropdowns on both home pages
   const homeList = (lang, b) => `<div class="arts">\n<h3>${lang === 'en' ? 'Latest articles' : '最新の記事'}</h3>\n<ul>${articles.filter(a => lang === 'en' || a.ja).map(a => `<li><a href="${b}${lang === 'en' ? '' : 'ja/'}insights/${a.slug}.html">${esc(lang === 'en' ? a.title_en : a.title_ja)}</a><span>${lang === 'en' ? a.minEn + ' min' : '約' + a.minJa + '分'}</span></li>`).join('')}</ul>\n${lang === 'en' ? '<a class="more" href="insights.html">All insights</a>' : ''}</div>`;
   for (const [f, lang, b] of [['index.html', 'en', ''], ['ja/index.html', 'ja', '../']]) {
     const fp = path.join(ROOT, f);
-    const s = fs.readFileSync(fp, 'utf8');
-    fs.writeFileSync(fp, s.replace(/<!-- articles:start -->[\s\S]*?<!-- articles:end -->/, `<!-- articles:start -->\n${homeList(lang, b)}\n    <!-- articles:end -->`));
+    let s = fs.readFileSync(fp, 'utf8');
+    s = s.replace(/<!-- articles:start -->[\s\S]*?<!-- articles:end -->/, `<!-- articles:start -->\n${homeList(lang, b)}\n    <!-- articles:end -->`);
+    s = s.replace(/<!-- navdd:start -->[\s\S]*?<!-- navdd:end -->/, `<!-- navdd:start -->${navDropdowns(lang, b)}<!-- navdd:end -->`);
+    fs.writeFileSync(fp, s);
   }
 }
 

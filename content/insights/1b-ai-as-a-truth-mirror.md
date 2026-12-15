@@ -4,6 +4,8 @@ title_en: "AI as a Truth Mirror: Using Code Generation to Expose Upstream Design
 title_ja: "「真実を映す鏡」としてのAI：コード生成で上流設計のギャップを可視化する"
 summary_en: "The biggest value of generative AI in delivery may not be faster code, but its refusal to make unwritten assumptions. Here is how I recommend turning code generation into the fastest design review you have."
 summary_ja: "ソフトウェア開発における生成AIの最大の価値は、コードを速く書くことではなく、書かれていない前提を勝手に置かないことにあるのかもしれません。コード生成を最も速い設計レビューの手段に変える方法をご紹介します。"
+section_en: "AI in delivery"
+section_ja: "開発とAI"
 tags: [generative-ai, requirements-quality, basic-design, sap-delivery, software-engineering]
 source_report: "1B. AI as a Truth Mirror"
 ---

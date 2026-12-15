@@ -4,6 +4,8 @@ title_en: "Moving the Cautious Middle: Why AI Adoption Is a Work Design Problem"
 title_ja: "慎重な中間層を動かす：AI活用は業務設計の問題である"
 summary_en: "Licences, training and champions reach the curious first 16% of a team, and then adoption stalls. To move the cautious middle, change the unit of work, not the person: make AI-assisted drafts the default for low- and medium-risk deliverables, and make it safe to say no."
 summary_ja: "ライセンス、研修、推進役で届くのは、好奇心の強い最初の16%だけで、その後AI活用は停滞します。慎重な中間層を動かすには、人ではなく仕事の単位を変え、低・中リスクの成果物ではAIを活用した下書きを標準とし、「使わない」判断も安全にすることが必要です。"
+section_en: "AI adoption"
+section_ja: "AI活用の定着"
 tags: [AI adoption, change management, enterprise AI, SAP delivery, leadership]
 source_report: "2. Driving AI Adoption"
 ---

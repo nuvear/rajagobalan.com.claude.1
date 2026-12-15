@@ -4,6 +4,8 @@ title_en: "Ending the Infinite AI Review Loop: Treat Your AI Reviewer Like ATC, 
 title_ja: "無限AIレビューループを終わらせる：AIレビュアーは同僚ではなくATCとして扱う"
 summary_en: "When an AI is asked to review designs and code with nothing more than \"find problems\", every fix can trigger a fresh round of findings and the time AI saved disappears. A fixed checklist, clear severities, a hard cap on rounds and human sign-off turn the AI reviewer into a predictable quality gate."
 summary_ja: "設計書やコードのAIレビューを「問題を見つけて」という指示だけで回すと、修正のたびに新しい指摘が生まれ、AIで節約した時間が消えてしまいます。固定チェックリスト、明確な重大度、ラウンド数の上限、人による承認によって、AIレビュアーを予測可能な品質ゲートに変えられます。"
+section_en: "AI in delivery"
+section_ja: "開発とAI"
 tags: [AI code review, SAP ABAP, AI governance, quality gates, software delivery]
 source_report: "1A. Infinite AI Review Loop"
 ---

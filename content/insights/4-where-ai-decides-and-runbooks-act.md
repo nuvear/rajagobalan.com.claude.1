@@ -4,6 +4,8 @@ title_en: "Where AI Decides and Runbooks Act"
 title_ja: "AIが判断し、ランブックが実行する"
 summary_en: "In SAP operations, the safest place to draw the line on AI autonomy is not by technology but by output: let AI own detection and diagnosis, and let only gated, deterministic runbooks change production."
 summary_ja: "SAP運用でAIの自律性に境界線を引くなら、使う技術ではなく各ステップの出力で線を引くのが最も安全です。検知と診断はAIに任せ、本番環境の変更はゲートを備えた決定論的なランブックだけが担います。"
+section_en: "AI in operations"
+section_ja: "運用とAI"
 tags: [AIOps, SAP operations, SAP Cloud ALM, runbook automation, AI governance]
 source_report: "4. Where AI Decides and Runbooks Act"
 ---

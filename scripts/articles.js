@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-module.exports = function ({ ROOT, page, phead, esc, write }) {
+module.exports = function ({ ROOT, page, phead, esc, write, tools }) {
   const dir = path.join(ROOT, 'content', 'insights');
   const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort();
 
@@ -71,7 +71,26 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
 
   const jaFont = h => h.replace('family=Inter:wght@400;500;600&', 'family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&');
 
-  arts.forEach((a, i) => {
+  // section sidebar: articles grouped by topic, then tools
+  const groupsOf = lang => {
+    const g = new Map();
+    for (const a of arts) {
+      if (lang === 'ja' && !a.ja) continue;
+      const k = lang === 'en' ? a.section_en : a.section_ja;
+      if (!g.has(k)) g.set(k, []);
+      g.get(k).push(a);
+    }
+    return g;
+  };
+  const rail = (lang, b, current) => {
+    const en = lang === 'en';
+    const groups = [...groupsOf(lang)].map(([k, list]) => `<h4>${esc(k)}</h4><ul>${list.map(a => `<li><a href="${b}${en ? '' : 'ja/'}insights/${a.slug}.html"${a.slug === current ? ' aria-current="page"' : ''}>${esc(en ? a.title_en.split(':')[0] : a.title_ja.split('：')[0])}</a></li>`).join('')}</ul>`).join('');
+    const tl = `<h4>${en ? 'Tools' : 'ツール'}</h4><ul>${tools.map(t => `<li><a href="${b}${t[3]}"${t[3] === current ? ' aria-current="page"' : ''}>${esc(t[1])}</a></li>`).join('')}</ul>`;
+    const all = en ? `<a class="more" href="${b}insights.html">All insights</a>` : `<a class="more" href="${b}ja/index.html#insights">知見の一覧へ</a>`;
+    return `<aside class="srail"><nav aria-label="${en ? 'Insights section' : '知見'}"><p class="srh">${en ? 'Articles' : '記事'}</p>${groups}${tl}${all}</nav></aside>`;
+  };
+
+  const build = () => arts.forEach((a, i) => {
     const prev = arts[i - 1], next = arts[i + 1];
     const tags = `<ul class="pillars">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
 
@@ -80,39 +99,39 @@ module.exports = function ({ ROOT, page, phead, esc, write }) {
       const b = '../';
       const pn = `<nav class="pn" aria-label="More insights">${prev ? `<a class="prev" href="${prev.slug}.html"><small>Previous</small><b>${esc(prev.title_en)}</b></a>` : ''}${next ? `<a class="next" href="${next.slug}.html"><small>Next</small><b>${esc(next.title_en)}</b></a>` : ''}</nav>`;
       write(`insights/${a.slug}.html`, page(b, 'insights.html', { title: `${a.title_en} · Rajkumar Rajagobalan`, desc: a.summary_en, canon: `/insights/${a.slug}` },
-        phead(b, [['index.html', 'Home'], ['insights.html', 'Insights'], [null, 'Article']], a.title_en, { sub: a.summary_en, meta: ['Insight', `${a.minEn} min read`] }) +
-        `\n<section><div class="wrap detail">
+        phead(b, [['index.html', 'Home'], ['insights.html', 'Insights'], [null, a.section_en]], a.title_en, { sub: a.summary_en, meta: [a.section_en, `${a.minEn} min read`] }) +
+        `\n<section><div class="wrap sdoc">
+  <div class="smain">
   <article class="art">
 ${md(a.en)}
   </article>
-  <aside class="facts"><dl>
-    <div><dt>Topics</dt><dd>${tags}</dd></div>
-    <div><dt>Reading time</dt><dd>${a.minEn} minutes</dd></div>
-    ${a.ja ? `<div><dt>Also in</dt><dd><a href="${b}ja/insights/${a.slug}.html" lang="ja" hreflang="ja">日本語で読む</a></dd></div>` : ''}
-  </dl><a class="btn" href="${b}insights.html">All insights</a></aside>
-</div><div class="wrap">${pn}</div></section>`));
+  <div class="afoot"><div><small>Topics</small>${tags}</div>${a.ja ? `<a class="btn" href="${b}ja/insights/${a.slug}.html" lang="ja" hreflang="ja">日本語で読む</a>` : ''}</div>
+  ${pn}
+  </div>
+  ${rail('en', b, a.slug)}
+</div></section>`));
     }
 
     // Japanese
     if (a.ja) {
       const b = '../../';
-      const pn = `<nav class="pn" aria-label="その他の記事" lang="ja">${prev && prev.ja ? `<a class="prev" href="${prev.slug}.html"><small>前の記事</small><b>${esc(prev.title_ja)}</b></a>` : ''}${next && next.ja ? `<a class="next" href="${next.slug}.html"><small>次の記事</small><b>${esc(next.title_ja)}</b></a>` : ''}</nav>`;
+      const pn = `<nav class="pn" aria-label="その他の記事">${prev && prev.ja ? `<a class="prev" href="${prev.slug}.html"><small>前の記事</small><b>${esc(prev.title_ja)}</b></a>` : ''}${next && next.ja ? `<a class="next" href="${next.slug}.html"><small>次の記事</small><b>${esc(next.title_ja)}</b></a>` : ''}</nav>`;
       let html = page(b, 'insights.html', { title: `${a.title_ja} · Rajkumar Rajagobalan`, desc: a.summary_ja, canon: `/insights/${a.slug}` },
-        phead(b, [['ja/index.html', 'ホーム'], ['ja/index.html#insights', '知見'], [null, '記事']], a.title_ja, { sub: a.summary_ja, meta: ['インサイト', `約${a.minJa}分`] }).replace('<div class="phead">', '<div class="phead" lang="ja">') +
-        `\n<section lang="ja"><div class="wrap detail">
+        phead(b, [['ja/index.html', 'ホーム'], ['ja/index.html#insights', '知見'], [null, a.section_ja]], a.title_ja, { sub: a.summary_ja, meta: [a.section_ja, `約${a.minJa}分`] }).replace('<div class="phead">', '<div class="phead" lang="ja">') +
+        `\n<section lang="ja"><div class="wrap sdoc">
+  <div class="smain">
   <article class="art">
 ${md(a.ja)}
   </article>
-  <aside class="facts"><dl>
-    <div><dt>トピック</dt><dd>${tags}</dd></div>
-    <div><dt>読了時間</dt><dd>約${a.minJa}分</dd></div>
-    <div><dt>English</dt><dd><a href="${b}insights/${a.slug}.html" lang="en" hreflang="en">Read in English</a></dd></div>
-  </dl><a class="btn" href="${b}ja/index.html#insights">知見の一覧へ</a></aside>
-</div><div class="wrap">${pn}</div></section>`);
+  <div class="afoot"><div><small>トピック</small>${tags}</div><a class="btn" href="${b}insights/${a.slug}.html" lang="en" hreflang="en">Read in English</a></div>
+  ${pn}
+  </div>
+  ${rail('ja', b, a.slug)}
+</div></section>`);
       html = jaFont(html).replace(`/en/insights/${a.slug}"`, `/ja/insights/${a.slug}"`);
       write(`ja/insights/${a.slug}.html`, html);
     }
   });
 
-  return arts;
+  return { arts, rail, build };
 };
