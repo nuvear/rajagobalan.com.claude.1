@@ -1,0 +1,356 @@
+// Builds the interior pages and the Japanese home page from the data below.
+// Run from the repository root: node scripts/build.js
+// The English home page (index.html) is written by hand and shares assets/site.css.
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const BRIDGE = fs.readFileSync(path.join(ROOT, 'assets/bridge.svg.html'), 'utf8');
+const LINKEDIN = 'https://www.linkedin.com/in/rajkumar-rajagobalan/';
+const EMAIL = 'raj@innuir.com';
+const LIVE = 'https://www.rajagobalan.com';
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// ---------- content (synced with LinkedIn, 15 Dec 2026) ----------
+const experience = [
+  { slug: 'minervia-partners', org: 'Minervia Partners', title: 'AI Transformation Advisor', period: 'Sep 2026 – now', place: 'Singapore · hybrid, part-time', now: true,
+    fig: ['SAP BTP', 'agents with Claude for estimation, migration analysis and pre-sales'],
+    intro: 'Helping SAP partners in Japan rebuild their workforce and delivery model for the AI era.',
+    points: ['Advise partner leadership on AI transformation strategy, linking AI adoption to business growth, operational excellence and customer success.',
+      'Design and run hands-on AI enablement programmes that take consultants from first use to AI-assisted delivery on real client work.',
+      'Build working AI agents and analysis tools on SAP BTP and Claude that partners use in estimation, migration analysis and pre-sales.'],
+    skills: ['AI agents', 'AI strategy', 'SAP BTP', 'Pre-sales'] },
+  { slug: 'capgemini-apac-delivery-gpo', org: 'Capgemini Engineering', title: 'Senior Director, Head of Delivery & Global Program Office, APAC', period: 'Jun 2021 – Sep 2025', place: 'Tokyo, then Singapore from Feb 2022',
+    fig: ['€160M', 'portfolio of 320+ projects at a 35.4% margin and 4.5/5 client satisfaction'],
+    intro: 'Led APAC engineering delivery for Capgemini Engineering, owning P&L, client strategy and governance across a 2,000+ person delivery organisation, with program directors for Japan, China, Australia, India, the Middle East and Southeast Asia reporting to me.',
+    points: ['Directed a €160M portfolio of 320+ projects at a 35.4% profit margin and 4.5/5 client satisfaction.',
+      'Served as senior sponsor on key client programmes, working directly with client executives on scope, risk and outcomes, and stepping in to recover at-risk projects.',
+      'Led the post-acquisition integration of Altran into Capgemini, redesigning bid, delivery, risk and governance processes across APAC.',
+      'Launched an AI efficiency pod that took predictive-maintenance and delivery-automation use cases from pilot to production across the portfolio.',
+      'Built program management frameworks, standards and tooling, and coached delivery leads to run them.',
+      'Head of Global Program Office APAC (2021–2023), then Head of Delivery APAC (2024–2025).'],
+    skills: ['Team leadership', 'P&L management', 'Program management', 'Stakeholder management', 'Build-Operate-Transfer'] },
+  { slug: 'capgemini-japan', org: 'Capgemini Engineering', title: 'Director & Country Head, Digital Engineering and Manufacturing Services, Japan', period: 'Sep 2017 – Jun 2021', place: 'Japan',
+    fig: ['€20M+', 'revenue in three years, team grown from 3 to 70 engineers'],
+    intro: 'Grew Capgemini Engineering\'s digital engineering business in Japan to €20M+ revenue in three years.',
+    points: ['Grew the team from 3 to 70 engineers, establishing Capgemini Engineering as a trusted partner in the Japanese market.',
+      'Advised executives across the Toyota ecosystem, MHI, Hitachi and healthcare OEMs on PLM, MES and IIoT programmes.',
+      'Advanced model-based systems engineering (MBSE) for autonomous and connected-vehicle programmes.',
+      'Led cybersecurity audit programmes aligned with Japan\'s Society 5.0 strategy.',
+      'Promoted to Senior Director, Head of Global Program Office APAC, in June 2021.'],
+    skills: ['Team leadership', 'Engineering delivery management', 'Stakeholder management'] },
+  { slug: 'hcl-eli-lilly-co-innovation-lab', org: 'HCLTech', title: 'General Manager, Eli Lilly Co-Innovation Lab', period: 'Apr 2011 – Sep 2013', place: 'Singapore',
+    fig: ['9 of 42', 'proof-of-value initiatives moved to production in 18 months'],
+    intro: 'Led HCL\'s co-innovation lab with Eli Lilly, where technology and pharma R&D teams worked as one to take ideas from pilot to production.',
+    points: ['Delivered 42 proof-of-value initiatives and moved 9 into production within 18 months, earning a Best Project Award from Lilly senior executives.',
+      'Designed the governance and innovation framework that took ideas through incubation and into production handoff.',
+      'Partnered with Lilly R&D and business leaders to choose and prioritise use cases by business value.',
+      'Built social, mobile, analytics and cloud solutions to improve pharmaceutical operations and clinical decision support.'],
+    skills: ['Stakeholder management', 'Innovation governance'] },
+  { slug: 'mahindra-satyam-pfizer-japan', org: 'Tech Mahindra (formerly Mahindra Satyam)', title: 'Portfolio Manager & Head of Application Management Services, Pfizer Japan', period: 'Jan 2006 – Jan 2011', place: 'Japan',
+    fig: ['120+', 'enterprise applications run to Japanese quality standards'],
+    intro: 'Built and scaled the outsourced application management organisation for Pfizer Japan through an ITIL-based service transformation.',
+    points: ['Drove application rationalisation, vendor consolidation and a PMO rollout that raised service quality and cut cost.',
+      'Served as the client\'s primary delivery leader, working with Pfizer Japan IT and business leaders on service levels, priorities and roadmaps.',
+      'Expanded the business into the automotive sector, leading Six Sigma-certified consultants on quality engagements with global OEM parts suppliers.'],
+    skills: ['Customer success', 'Service transformation'] },
+  { slug: 'dassault-systemes-delmia', org: 'Dassault Systèmes', title: 'Senior Consultant, then Assistant Manager, Digital Manufacturing', period: 'Mar 1999 – Dec 2005', place: 'Japan',
+    fig: ['5', 'major Japanese manufacturers served, starting with Toyota'],
+    intro: 'Led digital manufacturing consulting for Toyota in Japan, delivering digital factory initiatives to eliminate physical prototyping for new vehicle production.',
+    points: ['Extended the practice to Nissan, Mitsubishi Heavy Industries, Hitachi and Makino Japan, streamlining production processes across automotive and heavy manufacturing.',
+      'Worked on site with client engineering and production teams to turn simulation and virtual-factory models into changes on the shop floor.',
+      'Promoted to Assistant Manager, leading consultant teams on multi-client programmes.'],
+    skills: ['Engineering delivery management', 'Digital manufacturing'] },
+  { slug: 'ys-inc-factory-automation', org: 'Y.S Inc.', title: 'Technical Engineer', period: 'Jan 1995 – Oct 1996', place: 'Japan',
+    fig: ['PLC', 'factory automation for electro-ceramics manufacturing'],
+    intro: 'Designed and programmed PLC-based factory automation systems for electro-ceramics manufacturing, the hands-on engineering start to my career in Japan.',
+    points: [], skills: ['Factory automation'] },
+];
+
+const ventures = [
+  { slug: 'innuir', name: 'Innuir', role: 'Founder & CEO', period: 'Aug 2026 – now', place: 'Singapore', now: true,
+    fig: ['Continuity', 'of care across providers, privacy-first by design'],
+    tagline: 'Building the health identity layer the system is missing.',
+    intro: 'Innuir is a health tech venture building a longitudinal patient identity platform that gives individuals continuity across providers, and gives healthcare systems the intelligence to deliver connected, AI-enabled care.',
+    points: ['Architecting the strategic vision, product roadmap and go-to-market for a privacy-first health data layer designed for cross-provider interoperability.',
+      'Designing consent and data-sharing frameworks with auditability, traceability and minimum-necessary access as foundational principles.',
+      'Evaluating and assembling the AI/ML technology stack for patient support, connected care and IoMT integration.'],
+    quote: 'The healthcare system doesn\'t have a data problem. It has a continuity problem.' },
+  { slug: 'nuvear', name: 'Nuvear', role: 'Founder', period: 'Oct 2025 – now', place: 'Singapore', now: true,
+    fig: ['Digital twin', 'of the individual, built for shared decisions'],
+    tagline: 'Researching a digital twin of the individual: a model that answers "What might this change mean for my health?"',
+    intro: 'Nuvear explores how a person\'s physiology, habits and environment interact over time, so that a person and their care team can explore possible outcomes, see the uncertainty around them, and decide together.',
+    points: ['Setting the research vision and the model architecture for a twin that evolves as the person changes.',
+      'Framing outcome exploration around uncertainty, not single predictions, so the twin supports shared decisions and doesn\'t replace clinical judgment.',
+      'Working on AI/ML approaches to longitudinal health modelling, building on the patient-identity foundation at Innuir.'] },
+  { slug: 'aagnaa', name: 'Aagnaa', role: 'Founder & Chief Innovation Officer', period: 'Sep 2013 – Aug 2017', place: 'Singapore',
+    fig: ['$700K', 'angel funding, from concept to product-market execution'],
+    tagline: 'A venture at the intersection of IoT, augmented reality and retail analytics.',
+    intro: 'Aagnaa Private Limited took an idea from concept through $700K in angel funding to product-market execution.',
+    points: ['Built immersive shopping experiences bridging physical and digital retail for traditional apparel markets across Singapore and India.',
+      'Secured patents for novel digitisation techniques and established R&D partnerships with leading research institutions.',
+      'Developed a real-time data collection and analytics platform to personalise customer journeys and increase basket size.'] },
+];
+
+const education = [
+  { slug: 'stanford-executive-program', name: 'Stanford Executive Program', school: 'Stanford Graduate School of Business', period: 'Oct 2025 – Feb 2026',
+    sum: 'Leadership, strategy and global business at Stanford Graduate School of Business.',
+    points: ['The flagship executive programme at Stanford GSB, covering global management, corporate strategy, executive leadership, organisational design and financial decision-making under uncertainty.',
+      'Global strategy: adapting business models to rapid digital disruption.',
+      'Leadership: authentic leadership and running high-performance organisations.',
+      'Innovation ecosystems: a practical look at Silicon Valley innovation models.'] },
+  { slug: 'mit-coo-program', name: 'Chief Operating Officer Program', school: 'Massachusetts Institute of Technology', period: 'Dec 2022 – Oct 2023',
+    sum: 'Operational excellence, enterprise transformation and strategic decision-making at global scale.', points: [] },
+  { slug: 'anaheim-university-mba', name: 'Master of Business Administration (MBA)', school: 'Anaheim University', period: 'Oct 2006 – Mar 2008',
+    sum: 'A business administration foundation connecting technology leadership, enterprise operations and international management.', points: [] },
+  { slug: 'shizuoka-university-systems-engineering', name: 'Master of Engineering, Systems Engineering', school: 'Shizuoka University, Japan', period: 'Nov 1996 – Feb 1999', grade: 'A+',
+    sum: 'Japanese engineering discipline and the systems thinking behind complex, interconnected systems.', points: [] },
+  { slug: 'madras-institute-technology-electronics', name: 'Bachelor of Technology, Electronics', school: 'Madras Institute of Technology', period: '1991 – 1994',
+    sum: 'An electronics engineering foundation for factory automation, manufacturing systems and digital engineering.', points: [] },
+  { slug: 'american-college-physics', name: 'Bachelor of Science, Physics', school: 'The American College', period: 'Jun 1988 – Apr 1991',
+    sum: 'The physics foundation behind a systems-oriented engineering and technology career.', points: [] },
+];
+
+const certs = [
+  ['Stanford Executive Program – Flex', 'Stanford Graduate School of Business', 'Feb 2026', 'Executive leadership'],
+  ['AWS Partner: Generative AI Essentials', 'Amazon Web Services', 'Sep 2024', 'Generative AI'],
+  ['EGN Singapore Member', 'EGN Group', 'Jul 2024', 'Executive network'],
+  ['Chief Operating Officer Program', 'MIT Professional Education', 'Oct 2023', 'Operations leadership'],
+  ['No Code AI and Machine Learning: Building Data Science Solutions', 'MIT Professional Education', 'Oct 2023', 'Applied AI'],
+  ['Designing and Building AI Products and Services', 'MIT Professional Education', 'Sep 2023', 'Applied AI'],
+  ['Internet of Things (IoT) Design and Application', 'MIT Professional Education', 'Sep 2023', 'IoT'],
+  ['BTA Certified Blockchain Solution Architect', 'Blockchain Training Alliance', 'Aug 2019', 'Blockchain'],
+  ['Data Science Associate', 'EMC', 'Feb 2013', 'Data science'],
+];
+
+const tools = [
+  ['Framework', 'Enterprise AI Transformation Framework', 'An interactive model to assess maturity, align priorities and move transformation into execution.', LIVE + '/en/frameworks/enterprise-ai-transformation', 'Open the framework'],
+  ['Guide', 'Enterprise AI Reference Guide', 'Architecture, deployment and governance guidance for running AI solutions at scale.', LIVE + '/en/insights/enterprise-ai-reference-guide', 'Read the guide'],
+  ['App', 'AI Transformation Command Center', 'A dashboard for simulating, tracking and monitoring initiatives, risk and governance.', LIVE + '/en/apps/ai-transformation-command-center', 'See the app'],
+  ['Reflection', 'AI Leadership Diary', 'A twelve-week space to reflect on AI, decisions and leadership, from economic discipline to leadership legacy.', LIVE + '/diary', 'Open the diary'],
+];
+
+// ---------- chrome ----------
+const NAV = [['experience/index.html', 'Experience'], ['ventures/index.html', 'Ventures'], ['education/index.html', 'Education'], ['credentials.html', 'Credentials'], ['insights.html', 'Insights']];
+
+function head(b, { title, desc, canon }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${LIVE}/en${canon}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${LIVE}/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${b}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>`;
+}
+
+function header(b, current) {
+  const links = NAV.map(([h, t]) => `      <a href="${b}${h}"${h === current ? ' aria-current="page"' : ''}>${t}</a>`).join('\n');
+  return `<header>
+  <div class="wrap">
+    <a class="brand" href="${b}index.html" aria-label="Rajkumar Rajagobalan, home"><span class="mark" aria-hidden="true">RR</span>Rajkumar Rajagobalan <span class="badge">Stanford GSB alum</span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+${links}
+      <a class="lang" href="${b}ja/index.html" hreflang="ja" lang="ja">日本語</a>
+      <a class="btn p" href="#contact">Start a conversation</a>
+    </nav>
+  </div>
+</header>`;
+}
+
+function footer(b) {
+  return `<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Planning an AI programme in Japan or APAC?</h2>
+      <p>I'm always open to conversations about deploying AI in the enterprise, healthcare innovation, or building what comes next. Email or LinkedIn is the quickest way to reach me.</p>
+    </div>
+    <div class="box">
+      <small>Email</small>
+      <span class="addr">${EMAIL}</span>
+      <div class="cta">
+        <a class="btn p" href="mailto:${EMAIL}?subject=Hello%20Raj">Send an email</a>
+        <a class="btn s" href="${LINKEDIN}">LinkedIn</a>
+        <button class="btn s" id="copy" type="button" style="background:none;cursor:pointer;font:600 15.5px Inter,sans-serif">Copy address</button>
+      </div>
+      <small>Singapore · Japan · English and 日本語</small>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rajkumar Rajagobalan</span>
+    <nav aria-label="Footer">
+${NAV.map(([h, t]) => `      <a href="${b}${h}">${t}</a>`).join('\n')}
+      <a href="${LIVE}/diary">AI Leadership Diary</a>
+      <a href="${LINKEDIN}">LinkedIn</a>
+      <a href="${b}ja/index.html" lang="ja">日本語</a>
+    </nav>
+  </div>
+</footer>
+<script>
+{
+  const m = document.getElementById('menu'), n = document.getElementById('nav');
+  m.addEventListener('click', () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); });
+  n.addEventListener('click', e => { if (e.target.closest('a')) { n.classList.remove('open'); m.setAttribute('aria-expanded', false); } });
+  const c = document.getElementById('copy');
+  c.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('${EMAIL}'); c.textContent = 'Copied'; }
+    catch (e) { c.textContent = '${EMAIL}'; }
+    setTimeout(() => { c.textContent = 'Copy address'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
+`;
+}
+
+function phead(b, crumbs, title, { sub, meta = [], fig }) {
+  const cr = crumbs.map(([h, t]) => h ? `<a href="${b}${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join('<span aria-hidden="true">/</span>');
+  return `<div class="phead">
+  ${BRIDGE}
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Breadcrumb">${cr}</nav>
+      <h1>${esc(title)}</h1>
+      ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
+      ${meta.length ? `<p class="meta">${meta.map(esc).join(' · ')}</p>` : ''}
+    </div>
+    ${fig ? `<div class="kfig"><b>${esc(fig[0])}</b><span>${esc(fig[1])}</span></div>` : '<div></div>'}
+  </div>
+</div>`;
+}
+
+const page = (b, current, meta, body) => head(b, meta) + '\n' + header(b, current) + '\n<main id="main">\n' + body + '\n</main>\n' + footer(b);
+
+function write(rel, html) {
+  const f = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, html);
+}
+
+function prevNext(b, dir, list, i, label) {
+  const p = list[i - 1], n = list[i + 1];
+  return `<nav class="pn" aria-label="More ${label}">
+  ${p ? `<a class="prev" href="${b}${dir}/${p.slug}.html"><small>Previous</small><b>${esc(p.title || p.name)}</b></a>` : ''}
+  ${n ? `<a class="next" href="${b}${dir}/${n.slug}.html"><small>Next</small><b>${esc(n.title || n.name)}</b></a>` : ''}
+</nav>`;
+}
+
+const facts = rows => `<aside class="facts"><dl>${rows.filter(r => r[1]).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></aside>`;
+const bullets = pts => pts.length ? `<ul class="bul">${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
+const chips = s => `<div><dt style="font-size:14px;color:var(--mute);margin-bottom:8px">Skills</dt><ul class="pillars">${s.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+
+// ---------- experience ----------
+{
+  const b = '../';
+  const rows = experience.map(e => `      <li${e.now ? ' class="now"' : ''}>
+        <span class="yr">${esc(e.period)}</span>
+        <div><h3><a href="${e.slug}.html">${esc(e.title)}</a></h3><div class="org">${esc(e.org)}</div><p>${esc(e.intro)}</p></div>
+        <div class="k">${esc(e.fig[0])}<small>${esc(e.fig[1])}</small></div>
+      </li>`).join('\n');
+  write('experience/index.html', page(b, 'experience/index.html', { title: 'Experience · Rajkumar Rajagobalan', desc: 'Thirty years of engineering delivery in Japan and APAC, from factory automation to leading Capgemini Engineering APAC delivery.', canon: '/experience' },
+    phead(b, [['index.html', 'Home'], [null, 'Experience']], 'Thirty years of delivery', { sub: 'From factory automation in Japan to running APAC engineering delivery, with healthcare and manufacturing clients throughout.', fig: ['30 years', 'in Japan, Singapore and the wider APAC region'] }) +
+    `\n<section><div class="wrap"><ol class="tl">\n${rows}\n</ol></div></section>`));
+  experience.forEach((e, i) => {
+    write(`experience/${e.slug}.html`, page(b, 'experience/index.html', { title: `${e.title} · ${e.org} · Rajkumar Rajagobalan`, desc: e.intro, canon: `/experience/${e.slug}` },
+      phead(b, [['index.html', 'Home'], ['experience/index.html', 'Experience'], [null, e.org]], e.title, { meta: [e.org, e.period, e.place], fig: e.fig }) +
+      `\n<section><div class="wrap"><div class="detail">
+  <div>
+    <p class="intro">${esc(e.intro)}</p>
+    ${e.points.length ? '<h2>What I did</h2>' : ''}
+    ${bullets(e.points)}
+  </div>
+  ${facts([['Organisation', e.org], ['Period', e.period], ['Location', e.place]]).replace('</dl>', '</dl>' + chips(e.skills))}
+</div>
+${prevNext(b, 'experience', experience, i, 'experience')}
+</div></section>`));
+  });
+}
+
+// ---------- ventures ----------
+{
+  const b = '../';
+  const cards = ventures.map(v => `<a class="card" href="${v.slug}.html">
+  <span class="tag">${v.now ? 'Current' : 'Earlier'} · ${esc(v.role)} · ${esc(v.period)}</span>
+  <h3>${esc(v.name)}</h3>
+  <p>${esc(v.tagline)}</p>
+  <span class="more">Read about ${esc(v.name)}</span>
+</a>`).join('\n');
+  write('ventures/index.html', page(b, 'ventures/index.html', { title: 'Ventures · Rajkumar Rajagobalan', desc: 'Innuir, Nuvear and Aagnaa: ventures in health AI and IoT retail founded by Rajkumar Rajagobalan.', canon: '/ventures' },
+    phead(b, [['index.html', 'Home'], [null, 'Ventures']], 'Ventures I have founded', { sub: 'Two current ventures in health AI, and an earlier one in IoT and augmented-reality retail.', fig: ['3', 'ventures founded in Singapore since 2013'] }) +
+    `\n<section><div class="wrap"><div class="grid3">\n${cards}\n</div></div></section>`));
+  ventures.forEach((v, i) => {
+    write(`ventures/${v.slug}.html`, page(b, 'ventures/index.html', { title: `${v.name} · Rajkumar Rajagobalan`, desc: v.intro, canon: `/ventures/${v.slug}` },
+      phead(b, [['index.html', 'Home'], ['ventures/index.html', 'Ventures'], [null, v.name]], v.name, { sub: v.tagline, meta: [v.role, v.period, v.place], fig: v.fig }) +
+      `\n<section><div class="wrap"><div class="detail">
+  <div>
+    <p class="intro">${esc(v.intro)}</p>
+    <h2>My role</h2>
+    ${bullets(v.points)}
+    ${v.quote ? `<section id="approach" style="padding:40px 0 0"><div class="approach" style="display:block"><blockquote>${esc(v.quote)}</blockquote></div></section>` : ''}
+  </div>
+  ${facts([['Venture', v.name], ['Role', v.role], ['Period', v.period], ['Based in', v.place]])}
+</div>
+${prevNext(b, 'ventures', ventures, i, 'ventures')}
+</div></section>`));
+  });
+}
+
+// ---------- education ----------
+{
+  const b = '../';
+  const items = education.map(e => `<li><a href="${e.slug}.html"><div><b>${esc(e.name)}</b><span>${esc(e.school)}</span></div></a><time>${esc(e.period)}</time></li>`).join('\n          ');
+  write('education/index.html', page(b, 'education/index.html', { title: 'Education · Rajkumar Rajagobalan', desc: 'Stanford Executive Program, MIT COO Program, MBA, and engineering degrees from Shizuoka University and Madras Institute of Technology.', canon: '/education' },
+    phead(b, [['index.html', 'Home'], [null, 'Education']], 'Education', { sub: 'An engineering foundation from India and Japan, continued through executive education in the United States.', fig: ['Stanford GSB', 'Executive Program, Oct 2025 – Feb 2026'] }) +
+    `\n<section><div class="wrap" style="max-width:900px"><ul class="list">\n          ${items}\n</ul>
+<p style="margin-top:24px"><a class="more" style="color:var(--red);font-weight:600" href="${b}credentials.html">See certifications</a></p></div></section>`));
+  education.forEach((e, i) => {
+    write(`education/${e.slug}.html`, page(b, 'education/index.html', { title: `${e.name} · ${e.school} · Rajkumar Rajagobalan`, desc: e.sum, canon: `/education/${e.slug}` },
+      phead(b, [['index.html', 'Home'], ['education/index.html', 'Education'], [null, e.school]], e.name, { meta: [e.school, e.period], fig: e.grade ? ['Grade A+', 'Master of Engineering'] : (e.slug === 'stanford-executive-program' ? ['GSB alum', 'Stanford Graduate School of Business, 2026'] : null) }) +
+      `\n<section><div class="wrap"><div class="detail">
+  <div>
+    <p class="intro">${esc(e.sum)}</p>
+    ${bullets(e.points)}
+  </div>
+  ${facts([['Programme', e.name], ['Institution', e.school], ['Period', e.period], ['Grade', e.grade]])}
+</div>
+${prevNext(b, 'education', education, i, 'education')}
+</div></section>`));
+  });
+}
+
+// ---------- credentials ----------
+{
+  const b = '';
+  const items = certs.map(c => `<li><div><b>${esc(c[0])}</b><span>${esc(c[1])} · ${esc(c[3])}</span></div><time>${esc(c[2])}</time></li>`).join('\n  ');
+  write('credentials.html', page(b, 'credentials.html', { title: 'Credentials · Rajkumar Rajagobalan', desc: 'Certifications in executive leadership, generative AI, applied AI, IoT, blockchain and data science.', canon: '/credentials' },
+    phead(b, [['index.html', 'Home'], [null, 'Credentials']], 'Credentials and certifications', { sub: 'Executive leadership, generative AI, applied AI, IoT, blockchain and data science. Newest first.', fig: [String(certs.length), 'certifications, from Stanford GSB, MIT and AWS'] }) +
+    `\n<section><div class="wrap" style="max-width:900px"><ul class="list">\n  ${items}\n</ul></div></section>`));
+}
+
+// ---------- insights ----------
+{
+  const b = '';
+  const cards = tools.map(t => `<article class="card"><span class="tag">${t[0]}</span><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p><a class="more" href="${t[3]}">${t[4]}</a></article>`).join('\n');
+  write('insights.html', page(b, 'insights.html', { title: 'Insights and tools · Rajkumar Rajagobalan', desc: 'A framework, a reference guide, a command center app and a leadership diary for enterprise AI transformation.', canon: '/insights' },
+    phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Tools and ideas I share', { sub: 'Practical material from real transformation programmes, free to use.', fig: ['4', 'tools: framework, guide, app and diary'] }) +
+    `\n<section><div class="wrap"><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">\n${cards}\n</div></div></section>`));
+}
+
+console.log('built', 2 + experience.length + 1 + ventures.length + 1 + education.length + 2, 'pages');

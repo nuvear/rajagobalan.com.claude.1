@@ -1,23 +1,26 @@
-# rajagobalan.com — revised home page preview
+# rajagobalan.com — revised site preview
 
-A single static page (`index.html`) that reworks the English home page of www.rajagobalan.com
-following the December 2026 design review. No build step: open `index.html` in a browser.
+A static preview of www.rajagobalan.com in the new brand theme. No build tools are needed to view it:
+open `index.html` in a browser.
 
-## What changed from the live site
+## Files
 
-- Hero leads with Raj and the offer ("I take enterprise AI from pilot to production in Japan and APAC"),
-  not the Stanford GSB logo. Stanford and MIT move to a credentials line under the buttons.
-- The Golden Gate photo (captioned Singapore and Japan) is replaced by a track-record panel with the portrait.
-- One typeface (Inter Tight headings, Inter body), one header and one footer.
-- Main button is "Start a conversation", leading to a contact band that shows the email as text and offers Copy.
-- Dates reconciled: Stanford is Oct 2025 – Feb 2026 everywhere; Sainik School is listed without a dead link.
-- Education is one list (no carousel plus duplicate cards); home goes from seven bands to six shorter ones.
-- Mobile header is one row with a Menu button; theme follows the device, with no toggle in the bar.
-- Adds og:title/description/image (`og-image.png`, 1200×630) and Person JSON-LD.
+| Path | What it is |
+| --- | --- |
+| `index.html` | English home page (written by hand) |
+| `ja/index.html` | Japanese home page (written by hand) |
+| `assets/site.css` | The brand theme: colour tokens, type, every component |
+| `assets/bridge.svg.html` | Golden Gate Bridge line art, reused in every page head |
+| `scripts/build.js` | Generates the interior pages from the data at its top |
+| `experience/`, `ventures/`, `education/` | Index plus one page per role, venture or programme (generated) |
+| `credentials.html`, `insights.html` | Generated |
+| `og-image.png` | 1200×630 social sharing card |
+
+To change interior content, edit the data in `scripts/build.js` and run `node scripts/build.js`.
+Content is synced to the LinkedIn profile (linkedin.com/in/rajkumar-rajagobalan) as of 15 Dec 2026.
 
 ## Before it goes live
 
-- Copy `raj-headshot.png` from the current site into this folder. Until then the page shows an "RR" monogram.
-- LinkedIn (linkedin.com/in/rajkumar-rajagobalan) is linked; content synced to the LinkedIn profile on 15 Dec 2026.
-- The Japan figure is shown as €20M+ (no "from zero"), per Raj; LinkedIn still says "from zero".
-- The Japanese page (`/ja`) and interior pages still need the same treatment; links point to the live site.
+- Copy `raj-headshot.png` from the current site into the root. Until then the page shows an "RR" monogram.
+- Interior pages are English only; the Japanese home links to them. Japanese copy needs a native-reader check.
+- The Framework, Reference Guide, Command Center and Diary stay on the live site and are linked from Insights.
