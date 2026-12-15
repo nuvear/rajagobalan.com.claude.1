@@ -125,10 +125,10 @@ const certs = [
 ];
 
 const tools = [
-  ['Framework', 'Enterprise AI Transformation Framework', 'An interactive model to assess maturity, align priorities and move transformation into execution.', LIVE + '/en/frameworks/enterprise-ai-transformation', 'Open the framework'],
-  ['Guide', 'Enterprise AI Reference Guide', 'Architecture, deployment and governance guidance for running AI solutions at scale.', LIVE + '/en/insights/enterprise-ai-reference-guide', 'Read the guide'],
-  ['App', 'AI Transformation Command Center', 'A dashboard for simulating, tracking and monitoring initiatives, risk and governance.', LIVE + '/en/apps/ai-transformation-command-center', 'See the app'],
-  ['Reflection', 'AI Leadership Diary', 'A twelve-week space to reflect on AI, decisions and leadership, from economic discipline to leadership legacy.', LIVE + '/diary', 'Open the diary'],
+  ['Framework', 'Enterprise AI Transformation Framework', 'An interactive model to assess maturity, align priorities and move transformation into execution.', 'tools/framework.html', 'Open the framework'],
+  ['Guide', 'Enterprise AI Reference Guide', 'Architecture, deployment and governance guidance for running AI solutions at scale.', 'tools/reference-guide.html', 'Read the guide'],
+  ['App', 'AI Transformation Command Center', 'A dashboard for simulating, tracking and monitoring initiatives, risk and governance.', 'tools/command-center.html', 'See the app'],
+  ['Reflection', 'AI Leadership Diary', 'A twelve-week space to reflect on AI, decisions and leadership, from economic discipline to leadership legacy.', 'tools/diary.html', 'Open the diary'],
 ];
 
 // ---------- chrome ----------
@@ -172,7 +172,7 @@ ${links}
 </header>`;
 }
 
-function footer(b) {
+function footer(b, extra = '') {
   return `<section class="contact" id="contact">
   <div class="wrap">
     <div>
@@ -215,6 +215,7 @@ ${NAV.map(([h, t]) => `      <a href="${b}${h}">${t}</a>`).join('\n')}
   });
 }
 </script>
+${extra}
 </body>
 </html>
 `;
@@ -236,7 +237,7 @@ function phead(b, crumbs, title, { sub, meta = [], fig }) {
 </div>`;
 }
 
-const page = (b, current, meta, body) => head(b, meta) + '\n' + header(b, current) + '\n<main id="main">\n' + body + '\n</main>\n' + footer(b);
+const page = (b, current, meta, body, extra = '') => head(b, meta) + '\n' + header(b, current) + '\n<main id="main">\n' + body + '\n</main>\n' + footer(b, extra);
 
 function write(rel, html) {
   const f = path.join(ROOT, rel);
@@ -352,5 +353,7 @@ ${prevNext(b, 'education', education, i, 'education')}
     phead(b, [['index.html', 'Home'], [null, 'Insights']], 'Tools and ideas I share', { sub: 'Practical material from real transformation programmes, free to use.', fig: ['4', 'tools: framework, guide, app and diary'] }) +
     `\n<section><div class="wrap"><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">\n${cards}\n</div></div></section>`));
 }
+
+require('./tools.js')({ page, phead, esc, write, LIVE, bullets });
 
 console.log('built', 2 + experience.length + 1 + ventures.length + 1 + education.length + 2, 'pages');
