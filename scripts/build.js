@@ -14,14 +14,14 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
 // ---------- content (synced with LinkedIn, 15 Dec 2026) ----------
 const experience = [
-  { slug: 'minervia-partners', org: 'Minervia Partners', title: 'AI Transformation Advisor', period: 'Sep 2026 – now', place: 'Singapore · hybrid, part-time', now: true,
+  { slug: 'minervia-partners', loc: 'Singapore', org: 'Minervia Partners', title: 'AI Transformation Advisor', period: 'Sep 2026 – now', place: 'Singapore · hybrid, part-time', now: true,
     fig: ['SAP BTP', 'agents with Claude for estimation, migration analysis and pre-sales'],
     intro: 'Helping SAP partners in Japan rebuild their workforce and delivery model for the AI era.',
     points: ['Advise partner leadership on AI transformation strategy, linking AI adoption to business growth, operational excellence and customer success.',
       'Design and run hands-on AI enablement programmes that take consultants from first use to AI-assisted delivery on real client work.',
       'Build working AI agents and analysis tools on SAP BTP and Claude that partners use in estimation, migration analysis and pre-sales.'],
     skills: ['AI agents', 'AI strategy', 'SAP BTP', 'Pre-sales'] },
-  { slug: 'capgemini-apac-delivery-gpo', org: 'Capgemini Engineering', title: 'Senior Director, Head of Delivery & Global Program Office, APAC', period: 'Jun 2021 – Sep 2025', place: 'Tokyo, then Singapore from Feb 2022',
+  { slug: 'capgemini-apac-delivery-gpo', loc: 'Singapore', org: 'Capgemini Engineering', title: 'Senior Director, Head of Delivery & Global Program Office, APAC', period: 'Jun 2021 – Sep 2025', place: 'Tokyo, then Singapore from Feb 2022',
     fig: ['€160M', 'portfolio of 320+ projects at a 35.4% margin and 4.5/5 client satisfaction'],
     intro: 'Led APAC engineering delivery for Capgemini Engineering, owning P&L, client strategy and governance across a 2,000+ person delivery organisation, with program directors for Japan, China, Australia, India, the Middle East and Southeast Asia reporting to me.',
     points: ['Directed a €160M portfolio of 320+ projects at a 35.4% profit margin and 4.5/5 client satisfaction.',
@@ -31,7 +31,7 @@ const experience = [
       'Built program management frameworks, standards and tooling, and coached delivery leads to run them.',
       'Head of Global Program Office APAC (2021–2023), then Head of Delivery APAC (2024–2025).'],
     skills: ['Team leadership', 'P&L management', 'Program management', 'Stakeholder management', 'Build-Operate-Transfer'] },
-  { slug: 'capgemini-japan', org: 'Capgemini Engineering', title: 'Director & Country Head, Digital Engineering and Manufacturing Services, Japan', period: 'Sep 2017 – Jun 2021', place: 'Japan',
+  { slug: 'capgemini-japan', loc: 'Japan', org: 'Capgemini Engineering', title: 'Director & Country Head, Digital Engineering and Manufacturing Services', period: 'Sep 2017 – Jun 2021', place: 'Japan',
     fig: ['€20M+', 'revenue in three years, team grown from 3 to 70 engineers'],
     intro: 'Grew Capgemini Engineering\'s digital engineering business in Japan to €20M+ revenue in three years.',
     points: ['Grew the team from 3 to 70 engineers, establishing Capgemini Engineering as a trusted partner in the Japanese market.',
@@ -40,7 +40,7 @@ const experience = [
       'Led cybersecurity audit programmes aligned with Japan\'s Society 5.0 strategy.',
       'Promoted to Senior Director, Head of Global Program Office APAC, in June 2021.'],
     skills: ['Team leadership', 'Engineering delivery management', 'Stakeholder management'] },
-  { slug: 'hcl-eli-lilly-co-innovation-lab', org: 'HCLTech', title: 'General Manager, Eli Lilly Co-Innovation Lab', period: 'Apr 2011 – Sep 2013', place: 'Singapore',
+  { slug: 'hcl-eli-lilly-co-innovation-lab', loc: 'Singapore', org: 'HCLTech', title: 'General Manager, Eli Lilly Co-Innovation Lab', period: 'Apr 2011 – Sep 2013', place: 'Singapore',
     fig: ['9 of 42', 'proof-of-value initiatives moved to production in 18 months'],
     intro: 'Led HCL\'s co-innovation lab with Eli Lilly, where technology and pharma R&D teams worked as one to take ideas from pilot to production.',
     points: ['Delivered 42 proof-of-value initiatives and moved 9 into production within 18 months, earning a Best Project Award from Lilly senior executives.',
@@ -48,21 +48,21 @@ const experience = [
       'Partnered with Lilly R&D and business leaders to choose and prioritise use cases by business value.',
       'Built social, mobile, analytics and cloud solutions to improve pharmaceutical operations and clinical decision support.'],
     skills: ['Stakeholder management', 'Innovation governance'] },
-  { slug: 'mahindra-satyam-pfizer-japan', org: 'Tech Mahindra (formerly Mahindra Satyam)', title: 'Portfolio Manager & Head of Application Management Services, Pfizer Japan', period: 'Jan 2006 – Jan 2011', place: 'Japan',
+  { slug: 'mahindra-satyam-pfizer-japan', loc: 'Japan', org: 'Tech Mahindra (formerly Mahindra Satyam)', title: 'Portfolio Manager & Head of Application Management Services, Pfizer Japan', period: 'Jan 2006 – Jan 2011', place: 'Japan',
     fig: ['120+', 'enterprise applications run to Japanese quality standards'],
     intro: 'Built and scaled the outsourced application management organisation for Pfizer Japan through an ITIL-based service transformation.',
     points: ['Drove application rationalisation, vendor consolidation and a PMO rollout that raised service quality and cut cost.',
       'Served as the client\'s primary delivery leader, working with Pfizer Japan IT and business leaders on service levels, priorities and roadmaps.',
       'Expanded the business into the automotive sector, leading Six Sigma-certified consultants on quality engagements with global OEM parts suppliers.'],
     skills: ['Customer success', 'Service transformation'] },
-  { slug: 'dassault-systemes-delmia', org: 'Dassault Systèmes', title: 'Senior Consultant, then Assistant Manager, Digital Manufacturing', period: 'Mar 1999 – Dec 2005', place: 'Japan',
+  { slug: 'dassault-systemes-delmia', loc: 'Japan', org: 'Dassault Systèmes', title: 'Senior Consultant, then Assistant Manager, Digital Manufacturing', period: 'Mar 1999 – Dec 2005', place: 'Japan',
     fig: ['5', 'major Japanese manufacturers served, starting with Toyota'],
     intro: 'Led digital manufacturing consulting for Toyota in Japan, delivering digital factory initiatives to eliminate physical prototyping for new vehicle production.',
     points: ['Extended the practice to Nissan, Mitsubishi Heavy Industries, Hitachi and Makino Japan, streamlining production processes across automotive and heavy manufacturing.',
       'Worked on site with client engineering and production teams to turn simulation and virtual-factory models into changes on the shop floor.',
       'Promoted to Assistant Manager, leading consultant teams on multi-client programmes.'],
     skills: ['Engineering delivery management', 'Digital manufacturing'] },
-  { slug: 'ys-inc-factory-automation', org: 'Y.S Inc.', title: 'Technical Engineer', period: 'Jan 1995 – Oct 1996', place: 'Japan',
+  { slug: 'ys-inc-factory-automation', loc: 'Japan', org: 'Y.S Inc.', title: 'Technical Engineer', period: 'Jan 1995 – Oct 1996', place: 'Japan',
     fig: ['PLC', 'factory automation for electro-ceramics manufacturing'],
     intro: 'Designed and programmed PLC-based factory automation systems for electro-ceramics manufacturing, the hands-on engineering start to my career in Japan.',
     points: [], skills: ['Factory automation'] },
@@ -305,17 +305,22 @@ const ART = require('./articles.js')({ ROOT, page, phead, esc, write, tools, BOO
 // ---------- experience ----------
 {
   const b = '../';
-  const rows = experience.map(e => `      <li${e.now ? ' class="now"' : ''}>
+  // Aagnaa is a venture, but it sits in the career timeline too (Sep 2013 – Aug 2017)
+  const ag = ventures.find(v => v.slug === 'aagnaa');
+  const timeline = [...experience];
+  timeline.splice(timeline.findIndex(e => e.slug === 'hcl-eli-lilly-co-innovation-lab'), 0,
+    { href: '../ventures/aagnaa.html', title: 'Founder & Chief Innovation Officer', org: 'Aagnaa Private Limited', loc: 'Singapore', period: 'Sep 2013 – Aug 2017', intro: 'IoT, augmented reality and retail analytics for apparel markets in Singapore and India.', fig: ag && ag.fig ? ag.fig : null });
+  const rows = timeline.map(e => `      <li${e.now ? ' class="now"' : ''}>
         <span class="yr">${esc(e.period)}</span>
-        <div><h3><a href="${e.slug}.html">${esc(e.title)}</a></h3><div class="org">${esc(e.org)}</div><p>${esc(e.intro)}</p></div>
-        <div class="k">${esc(e.fig[0])}<small>${esc(e.fig[1])}</small></div>
+        <div><h3><a href="${e.href || e.slug + '.html'}">${esc(e.title)}</a></h3><div class="org">${esc(e.org)}, ${esc(e.loc)}</div><p>${esc(e.intro)}</p></div>
+        ${e.fig ? `<div class="k">${esc(e.fig[0])}<small>${esc(e.fig[1])}</small></div>` : '<div></div>'}
       </li>`).join('\n');
   write('experience/index.html', page(b, 'experience/index.html', { title: 'Experience · Rajkumar Rajagobalan', desc: 'Thirty years of engineering delivery in Japan and APAC, from factory automation to leading Capgemini Engineering APAC delivery.', canon: '/experience' },
     phead(b, [['index.html', 'Home'], [null, 'Experience']], 'Thirty years of delivery', { sub: 'From factory automation in Japan to running APAC engineering delivery, with healthcare and manufacturing clients throughout.', fig: ['30 years', 'in Japan, Singapore and the wider APAC region'] }) +
     `\n<section><div class="wrap"><ol class="tl">\n${rows}\n</ol></div></section>`));
   experience.forEach((e, i) => {
     write(`experience/${e.slug}.html`, page(b, 'experience/index.html', { title: `${e.title} · ${e.org} · Rajkumar Rajagobalan`, desc: e.intro, canon: `/experience/${e.slug}` },
-      phead(b, [['index.html', 'Home'], ['experience/index.html', 'Experience'], [null, e.org]], e.title, { meta: [e.org, e.period, e.place], fig: e.fig }) +
+      phead(b, [['index.html', 'Home'], ['experience/index.html', 'Experience'], [null, e.org]], e.title, { meta: [`${e.org}, ${e.loc}`, e.period], fig: e.fig }) +
       `\n<section><div class="wrap"><div class="detail">
   <div>
     <p class="intro">${esc(e.intro)}</p>
